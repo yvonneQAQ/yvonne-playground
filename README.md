@@ -64,6 +64,8 @@ The first work is Ephemeral Bloom. Its owner-supplied score video is served from
 
 The application portfolio also includes I Saw a Butterfly Nestled in a Bell, using the owner-supplied `Mixed_ThisWasNeverStill_1.mp4`. Its visible title identifies the work and the year 2023. The video and audio streams are preserved, with a web-friendly MP4 index and a still-frame poster.
 
+The application portfolio includes a 6:29 edited performance excerpt of We are too tired, like two sinking suns from Oracle Egg. The supplied export contained a long black, silent tail after the ending fade; the website uses a trimmed H.264 version while preserving the audio stream. The owner’s original file remains unchanged. Credits and the full-performance link accompany the excerpt.
+
 ## Current migration boundary
 
 The `/selected-works/` portal presents four works for composition and media review: Project Zi, the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Content and recording links are maintained in `portfolio.json`; `portfolio.template.html` supplies the layout. Project Zi uses the owner's supplied 2024 campaign video, served locally as a 720p H.264 MP4 with its original AAC audio stream copied without re-encoding. The supplied picture includes its existing reference label and timecode. The other recordings remain embedded from YouTube and Bandcamp, with separate links to each recording and the existing score excerpts where available.
