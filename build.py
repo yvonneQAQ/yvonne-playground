@@ -136,6 +136,21 @@ render_page('home', 'homepage.template.html', 'index.html')
 render_page('about', 'about.template.html', 'about/index.html')
 render_page('audio-tools', 'audio-tools.template.html', 'audio-tools/index.html')
 
+def exhibition_work(work, player, extra_links):
+    work_id = escape(work['id'], quote=True)
+    title = escape(work['title'])
+    subtitle = '<p class="portfolio-subtitle">' + escape(work['subtitle']) + '</p>' if work.get('subtitle') else ''
+    description = '<p class="portfolio-description">' + escape(work['description']) + '</p>' if work.get('description') else ''
+    note = '<figcaption class="portfolio-media-note">' + escape(work['media_note']) + '</figcaption>' if work.get('media_note') else ''
+    return (
+        '<section class="exhibition-work work-' + work_id + '" id="' + work_id + '" aria-labelledby="' + work_id + '-title">'
+        '<div class="work-inner"><header class="work-heading"><p class="portfolio-kind">' + escape(work['category']) + '</p>'
+        '<h2 id="' + work_id + '-title">' + title + '</h2>' + subtitle + '</header>'
+        '<div class="work-composition"><figure class="work-film"><div class="portfolio-player">' + player + '</div>' + note + '</figure>'
+        '<div class="work-copy">' + description + '<div class="portfolio-recording-links">' + extra_links + '</div></div></div></div></section>'
+    )
+
+
 def render_portfolio(config, template, output, page_kind):
     portfolio = json.loads((ROOT / config).read_text())
     portfolio_sections = []
@@ -162,6 +177,9 @@ def render_portfolio(config, template, output, page_kind):
             '<a href="' + escape(link['url'], quote=True) + '">' + escape(link['label']) + '</a>'
             for link in work.get('links', [])
         )
+        if page_kind == 'portfolio':
+            portfolio_sections.append(exhibition_work(work, player, extra_links))
+            continue
         subtitle = '<p class="portfolio-subtitle">' + escape(work['subtitle']) + '</p>' if work.get('subtitle') else ''
         description = '<p class="portfolio-description">' + escape(work['description']) + '</p>' if work.get('description') else ''
         portfolio_sections.append(

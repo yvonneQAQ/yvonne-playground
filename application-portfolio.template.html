@@ -5,33 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A portfolio of composition, electroacoustic music, and creative technology by Yifeng Yvonne Yuan.">
   <link rel="canonical" href="${canonical_url}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Portfolio | Yifeng Yvonne Yuan">
   <meta property="og:description" content="Composition, electroacoustic music, and creative technology.">
+  <meta property="og:image" content="${site_url}/assets/portfolio/butterfly-bell-poster.jpg">
   <title>Portfolio | Yifeng Yvonne Yuan</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/portfolio.css">
 </head>
-<body class="portfolio-page">
+<body class="exhibition-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="${name}'s Playground home"><span>${title}</span><span>${subtitle}</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu <span aria-hidden="true">+</span></button>
-    </header>
-    <div class="page-layout">
-      <aside class="sidebar">${navigation_html}</aside>
-      <main class="portfolio-content" id="main">
-        <header class="portfolio-intro">
-          <p class="page-eyebrow">Composition and sound</p>
-          <h1>Portfolio</h1>
-          <p>${portfolio_intro}</p>
-          <nav class="portfolio-jump" aria-label="Jump to a selected work">${portfolio_jump_links}</nav>
-        </header>
-        ${portfolio_sections}
-        ${footer_html}
-      </main>
+  <header class="exhibition-header">
+    <a class="artist-name" href="/" aria-label="${name}'s Playground home">Yifeng Yvonne Yuan</a>
+    <h1 class="page-title">Portfolio</h1>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu <span aria-hidden="true">+</span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/about/">About</a>
+      <a href="/listofworks/">All works</a>
+      <a href="/audio-tools/">Audio tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <nav class="portfolio-jump" aria-label="Jump to a selected work">${portfolio_jump_links}</nav>
+    <div class="exhibition-works">${portfolio_sections}</div>
+  </main>
+  <footer class="exhibition-footer" id="contact">
+    <a class="contact-email" href="mailto:${email}">${email}</a>
+    <div class="footer-bottom">
+      <div class="social-links"><a href="${bandcamp_url}">Bandcamp</a><a href="${soundcloud_url}">SoundCloud</a><a href="${instagram_url}">Instagram</a></div>
+      <a href="#main">Back to top</a>
+      <span>${copyright}</span>
     </div>
-  </div>
+  </footer>
   <script src="/site.js" defer></script>
+  <script src="/portfolio.js" defer></script>
 </body>
 </html>
