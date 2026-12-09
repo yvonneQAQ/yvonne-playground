@@ -167,13 +167,21 @@ def render_portfolio(config, template, output, page_kind):
                 '<source src="' + escape(media['src'], quote=True) + '" type="video/mp4">'
                 'Your browser does not support embedded video.</video>'
             )
+        elif media['type'] == 'image':
+            dimensions = ''.join(' ' + key + '="' + str(int(media[key])) + '"' for key in ('width', 'height') if media.get(key))
+            player = (
+                '<img src="' + escape(media['src'], quote=True) + '" alt="' + escape(media['alt'], quote=True)
+                + '"' + dimensions + ' loading="lazy" decoding="async">'
+            )
+            if media.get('url'):
+                player = '<a href="' + escape(media['url'], quote=True) + '">' + player + '</a>'
         else:
             player = (
                 '<iframe src="' + escape(media['src'], quote=True) + '" title="' + escape(work['title'] + ' recording', quote=True)
                 + '" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" '
                 'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
             )
-        media_class = 'portfolio-audio' if media['type'] == 'audio-embed' else 'portfolio-video'
+        media_class = {'audio-embed': 'portfolio-audio', 'image': 'portfolio-image'}.get(media['type'], 'portfolio-video')
         extra_links = ''.join(
             '<a href="' + escape(link['url'], quote=True) + '">' + escape(link['label']) + '</a>'
             for link in work.get('links', [])

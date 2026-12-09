@@ -28,6 +28,7 @@ main{max-width:1680px;margin:auto}
 .work-composition{display:block}
 .work-film{margin:0}
 .portfolio-player{background:#000}
+.portfolio-player img{display:block;width:100%;height:auto}
 .portfolio-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .portfolio-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .portfolio-media-note{font-size:12px;line-height:1.7;color:var(--muted);max-width:840px;margin:15px 0 0}

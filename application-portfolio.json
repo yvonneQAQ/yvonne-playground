@@ -161,6 +161,41 @@
         }
       ],
       "description_source": "/assets/portfolio/scores/i-write-you-a-letter-full-score.pdf#page=3"
+    },
+    {
+      "id": "spekana",
+      "short_title": "SPEKANA",
+      "title": "SPEKANA",
+      "category": "Audio analysis and composition tool · 2026",
+      "description": "I built SPEKANA to turn the pitches I hear in complex textures into material I can compose with.",
+      "media": {
+        "type": "image",
+        "src": "/assets/audio-tools/spekana-ui.png",
+        "alt": "SPEKANA’s spectrogram and six analysis charts, with capture controls and a spectral peak list on the right.",
+        "width": 1920,
+        "height": 1292,
+        "url": "https://spekana.yvonneyuanmusic.com/"
+      },
+      "media_note": "Accepted for online poster presentation at Audio Developer Conference (ADC Bristol 2026).",
+      "links": [
+        {
+          "label": "Interactive poster",
+          "url": "https://spekana.yvonneyuanmusic.com/"
+        },
+        {
+          "label": "Listening examples",
+          "url": "https://spekana.yvonneyuanmusic.com/#demo"
+        },
+        {
+          "label": "Project details",
+          "url": "/audio-tools/spekana/"
+        },
+        {
+          "label": "Source code",
+          "url": "https://github.com/yvonneQAQ/spekana-audio-plugin"
+        }
+      ],
+      "description_source": "/audio-tools/spekana/"
     }
   ]
 }
