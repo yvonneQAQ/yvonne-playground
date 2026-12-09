@@ -163,12 +163,13 @@ def render_portfolio(config, template, output, page_kind):
             for link in work.get('links', [])
         )
         subtitle = '<p class="portfolio-subtitle">' + escape(work['subtitle']) + '</p>' if work.get('subtitle') else ''
+        description = '<p class="portfolio-description">' + escape(work['description']) + '</p>' if work.get('description') else ''
         portfolio_sections.append(
             '<section class="portfolio-work" id="' + work_id + '" aria-labelledby="' + work_id + '-title">'
             '<p class="portfolio-kind">' + escape(work['category']) + '</p>'
             '<h2 id="' + work_id + '-title">' + escape(work['title']) + '</h2>' + subtitle
-            + '<p class="portfolio-description">' + escape(work['description']) + '</p>'
-            '<div class="portfolio-player ' + media_class + '">' + player + '</div>'
+            + description
+            + '<div class="portfolio-player ' + media_class + '">' + player + '</div>'
             + ('<p class="portfolio-media-note">' + escape(work['media_note']) + '</p>' if work.get('media_note') else '') + '<div class="portfolio-recording-links">' + extra_links + '</div></section>'
         )
     render_page(page_kind, template, output, {

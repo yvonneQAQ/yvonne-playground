@@ -12,6 +12,7 @@
 .portfolio-work h2 { margin:0; color:var(--purple); font-size:27px; line-height:1.35; font-weight:400; }
 .portfolio-work .portfolio-subtitle { margin:6px 0 0; font-size:18px; line-height:1.5; color:var(--purple); }
 .portfolio-description { margin:17px 0 24px; }
+.portfolio-work h2 + .portfolio-player,.portfolio-subtitle + .portfolio-player { margin-top:24px; }
 .portfolio-player { width:100%; overflow:hidden; background:#f5f3f7; }
 .portfolio-player video,.portfolio-player iframe { display:block; width:100%; border:0; }
 .portfolio-video { aspect-ratio:16/9; background:#151515; }

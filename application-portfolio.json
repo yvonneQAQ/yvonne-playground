@@ -7,7 +7,7 @@
       "title": "I Saw a Butterfly Nestled in a Bell",
       "category": "Stereo acousmatic music · 2023",
       "role": "Composer",
-      "description": "A stereo acousmatic work inspired by ringing a bell at a Japanese Buddhist temple and imagining the small creatures that might live inside it. Recorded sounds are cut, granulated, and reshaped into an imagined sonic world.",
+      "description": "\"Could there be creatures residing inside the bell, and did I just wake them up by ringing the bell?\" A series of questions became the foundation that guided me through the work.",
       "media": {
         "type": "video",
         "src": "/assets/portfolio/butterfly-bell.mp4",
@@ -26,7 +26,8 @@
           "label": "Programme note",
           "url": "/butterflybell/"
         }
-      ]
+      ],
+      "description_source": "/butterflybell/"
     },
     {
       "id": "ephemeral-bloom",
@@ -34,7 +35,7 @@
       "title": "Ephemeral Bloom",
       "category": "For symphony orchestra · 2021",
       "role": "Composer",
-      "description": "Inspired by Wang Wei’s poem Xin Yi Wu (The Magnolia Dale), Ephemeral Bloom traces the fleeting life of magnolia blossoms through orchestral colour. Low registers suggest ridges and mountains; brief woodwind phrases, trills, and breath sounds evoke buds and petals. Premiered by Seattle Festival Orchestra in 2024.",
+      "description": "I composed this work imagining myself as a painter of Chinese Shan Shui. The wide intervals in the lower register represent ridges and mountains. As for buds and petals, which are the short phrases, trills, and sound of breaths in the woodwinds.",
       "media": {
         "type": "video",
         "src": "/assets/portfolio/ephemeral-bloom-score-video.mp4",
@@ -54,7 +55,8 @@
           "label": "Programme note and score excerpts",
           "url": "/ephemeral-bloom/"
         }
-      ]
+      ],
+      "description_source": "/ephemeral-bloom/"
     },
     {
       "id": "we-are-too-tired",
@@ -63,7 +65,7 @@
       "subtitle": "Performance excerpt",
       "category": "Two cellists, live electronics, moving images, and installation · 2026",
       "role": "Composer",
-      "description": "A work about exhaustion and care, built around repeated gestures that gradually wear down. Two cellists perform among gauze, projected images, and a television feed, bringing the physical effort of playing into the surrounding space.",
+      "description": "We are too tired, like two sinking suns is a meditation on the exhaustion of the modern soul. When productivity is internalized, we become a machine that cannot find the \"off\" switch.",
       "media": {
         "type": "video",
         "src": "/assets/portfolio/we-are-too-tired-excerpt.mp4",
@@ -83,7 +85,8 @@
           "label": "Programme note",
           "url": "/sinkingsuns/"
         }
-      ]
+      ],
+      "description_source": "/sinkingsuns/"
     },
     {
       "id": "the-world-is-my-shelter",
@@ -91,7 +94,7 @@
       "title": "The World is My Shelter",
       "category": "Classical guitar and fixed electronics",
       "role": "Composer",
-      "description": "Commissioned by guitarist Klondike Steadman, The World is My Shelter explores sound as a place of refuge. Classical guitar and fixed electronics move between stillness and turbulence, purity and distortion.",
+      "description": "The World is My Shelter is a meditation on seeking refuge in sound—how sound can create a fragile yet profound sanctuary from the noise of the world. Through a dialogue between classical guitar and fixed electronics, the piece explores the contrast between light and dark, purity and distortion, stillness and turbulence.",
       "media": {
         "type": "video",
         "src": "/assets/portfolio/the-world-is-my-shelter.mp4",
@@ -111,7 +114,8 @@
           "label": "Programme note",
           "url": "/theworldismyshelter/"
         }
-      ]
+      ],
+      "description_source": "/theworldismyshelter/"
     },
     {
       "id": "i-wrote-you-a-letter",
@@ -119,7 +123,7 @@
       "title": "I wrote you a letter. (a letter is what I wrote to you.)",
       "category": "Two pianists, a typist, and electronics · 2025",
       "role": "Composer",
-      "description": "Commissioned by House on Fire, this work brings two pianists, a typist, and electronics into a shared performance. Projected text and close-up views of the typewriter place the act of writing alongside the piano performance.",
+      "description": "",
       "media": {
         "type": "video",
         "src": "/assets/portfolio/i-wrote-you-a-letter.mp4",
