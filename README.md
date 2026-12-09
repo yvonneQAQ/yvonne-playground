@@ -68,6 +68,8 @@ The application portfolio includes a 6:29 edited performance excerpt of We are t
 
 The fourth work is I wrote you a letter. (a letter is what I wrote to you.), commissioned and performed by House on Fire. The owner-supplied `Mixed_ThisWasNeverStill_2.mp4` is presented in full at 11:43, with a 720p H.264 web copy, the original AAC stereo audio stream, and a still-frame poster. The original file remains unchanged. The existing work title is retained, and the video identifies its instrumentation as two pianists, a typist, and electronics.
 
+The fifth work is The World is My Shelter, commissioned and performed by guitarist Klondike Steadman. The supplied `shelter.mp4` is presented in full at 9:18 as a 720p H.264 video with its original AAC stereo audio stream. At the owner's request, the unrelated Project Zi footer at the end is removed from the web copy, with localized interpolation over the footer region from 555.75 seconds onward; the original ending fade and full audio remain. The supplied original is unchanged.
+
 ## Current migration boundary
 
 The `/selected-works/` portal presents four works for composition and media review: Project Zi, the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Content and recording links are maintained in `portfolio.json`; `portfolio.template.html` supplies the layout. Project Zi uses the owner's supplied 2024 campaign video, served locally as a 720p H.264 MP4 with its original AAC audio stream copied without re-encoding. The supplied picture includes its existing reference label and timecode. The other recordings remain embedded from YouTube and Bandcamp, with separate links to each recording and the existing score excerpts where available.
@@ -89,6 +91,7 @@ Poetry uses five separate sections matching the original page's larger breaks. I
 ## Source content to review later
 
 - The Typist detail page says January 19, 2025; the homepage event says January 18. Original wording is retained pending the owner's correction.
+- Shelter's supplied video title card says 2024, while the existing catalogue and work page say 2025. The application portfolio omits its year pending clarification; the existing pages are unchanged.
 - Memory's detail page says June 1, 2023; the homepage MAT event says June 9. These may refer to different events; neither was silently changed.
 - Film/dance project years follow the original page. IMDb lists Sound of Fire as a 2025 release and A Mermaid in a Summer's Night as a 2024 release; the portfolio's existing creation/project years (2024 and 2021) are retained. Sound of Fire's title now follows IMDb. The additional festival events researched separately have not been added.
 

@@ -112,6 +112,34 @@
           "url": "/i-wrote-you-a-letter/"
         }
       ]
+    },
+    {
+      "id": "the-world-is-my-shelter",
+      "short_title": "The World is My Shelter",
+      "title": "The World is My Shelter",
+      "category": "Classical guitar and fixed electronics",
+      "role": "Composer",
+      "description": "Commissioned by guitarist Klondike Steadman, The World is My Shelter explores sound as a place of refuge. Classical guitar and fixed electronics move between stillness and turbulence, purity and distortion.",
+      "media": {
+        "type": "video",
+        "src": "/assets/portfolio/the-world-is-my-shelter.mp4",
+        "poster": "/assets/portfolio/the-world-is-my-shelter-poster.jpg"
+      },
+      "media_note": "Performance video · 9:18. Guitar: Klondike Steadman.",
+      "links": [
+        {
+          "label": "Open performance video",
+          "url": "/assets/portfolio/the-world-is-my-shelter.mp4"
+        },
+        {
+          "label": "Listen on Bandcamp",
+          "url": "https://yvonneyuan.bandcamp.com/track/the-world-is-my-shelter-for-classical-guitar-and-electronics"
+        },
+        {
+          "label": "Programme note",
+          "url": "/theworldismyshelter/"
+        }
+      ]
     }
   ]
 }
