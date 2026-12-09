@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from string import Template
 import json
+import hashlib
 import os
 import re
 
@@ -194,6 +195,7 @@ def render_portfolio(config, template, output, page_kind):
         'portfolio_intro': escape(portfolio['introduction']),
         'portfolio_jump_links': ''.join(portfolio_jumps),
         'portfolio_sections': '\n'.join(portfolio_sections),
+        'portfolio_css_version': hashlib.sha256((ROOT / 'dist/portfolio.css').read_bytes()).hexdigest()[:12],
     })
 
 render_portfolio('portfolio.json', 'portfolio.template.html', 'selected-works/index.html', 'selected-works')
