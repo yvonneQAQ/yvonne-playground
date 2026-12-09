@@ -64,7 +64,7 @@ The application portfolio has a dedicated exhibition layout, rendered by `exhibi
 
 The owner chose this listening order: I Saw a Butterfly Nestled in a Bell, Ephemeral Bloom, We are too tired, like two sinking suns, The World is My Shelter, and I wrote you a letter. The jump links and work sections follow the same order.
 
-Application portfolio descriptions use the composer's own wording. Butterfly, Ephemeral Bloom, We are too tired, and Shelter use contiguous verbatim excerpts from their existing programme notes, with the work-page path recorded in `description_source`. Preserve the original wording rather than generating or paraphrasing introductions. The Typewriter / I wrote you a letter work page currently has only instrumentation and commission information, and its owner-uploaded YouTube video has no description; its portfolio introduction is omitted pending original text from the composer. Performance information and the video remain available. Do not substitute a reviewer's words for the composer's own text.
+Application portfolio descriptions use the composer's own wording. Butterfly, Ephemeral Bloom, We are too tired, and Shelter use contiguous verbatim excerpts from their existing programme notes, with the work-page path recorded in `description_source`. Preserve the original wording rather than generating or paraphrasing introductions. Typewriter / I wrote you a letter uses a verbatim passage from the composer’s performer notes on page 3 of its score: the direction comparing a piano gesture to smudging wet ink. Its score PDF is recorded in `description_source`. Do not substitute a reviewer's words for the composer's own text.
 
 Ephemeral Bloom’s owner-supplied score video is served from `dist/assets/portfolio/ephemeral-bloom-score-video.mp4` with native playback controls, fullscreen support and no autoplay. The supplied file was 1920 × 1080 despite its 4K filename. Video and audio streams were copied without re-encoding, with the MP4 index moved to the beginning for web playback. The page labels the score video as a preview and links to the existing Bandcamp recording and programme note/score excerpts.
 
@@ -75,6 +75,12 @@ The application portfolio includes a 6:29 edited performance excerpt of We are t
 The portfolio includes I wrote you a letter. (a letter is what I wrote to you.), commissioned and performed by House on Fire. The owner-supplied `Mixed_ThisWasNeverStill_2.mp4` is presented in full at 11:43, with a 720p H.264 web copy, the original AAC stereo audio stream, and a still-frame poster. The original file remains unchanged. The existing work title is retained, and the video identifies its instrumentation as two pianists, a typist, and electronics.
 
 The portfolio includes The World is My Shelter, commissioned and performed by guitarist Klondike Steadman. The supplied `shelter.mp4` is presented in full at 9:18 as a 720p H.264 video with its original AAC stereo audio stream. At the owner's request, the unrelated Project Zi footer at the end is removed from the web copy, with localized interpolation over the footer region from 555.75 seconds onward; the original ending fade and full audio remain. The supplied original is unchanged.
+
+## Portfolio score PDFs
+
+The application portfolio links to complete scores for Ephemeral Bloom (45 pages), The World is My Shelter (13 pages), and I write you a letter (19 pages), stored in `dist/assets/portfolio/scores/`. These are unchanged copies of the composer’s unmasked originals. Use unmasked originals for public score links.
+
+We are too tired links to a 22-page score excerpt covering movements III-V, selected from physical pages 2-23 of `FullScore0920.pdf`. The preceding Electronic Interlude is omitted, and all retained notation content is unchanged. Label this PDF as an excerpt, never as the complete score. A newer Sibelius source exists but was not exported in this update. No score PDF has been located for Butterfly.
 
 ## Current migration boundary
 

@@ -44,6 +44,10 @@
       "media_note": "Score-following video · Preview. Recording by Seattle Festival Orchestra.",
       "links": [
         {
+          "label": "Full score (PDF)",
+          "url": "/assets/portfolio/scores/ephemeral-bloom-full-score.pdf"
+        },
+        {
           "label": "Open score video",
           "url": "/assets/portfolio/ephemeral-bloom-score-video.mp4"
         },
@@ -74,6 +78,10 @@
       "media_note": "Edited excerpt · 6:29. Recorded at Oracle Egg on September 26, 2026. Katrina Agate and Jocelyne Chen, cellists; Zhifan Guo, scenic and prop design. Video and audio by Eli Klausner.",
       "links": [
         {
+          "label": "Score excerpt: III-V (PDF)",
+          "url": "/assets/portfolio/scores/we-are-too-tired-movements-iii-v.pdf"
+        },
+        {
           "label": "Open excerpt",
           "url": "/assets/portfolio/we-are-too-tired-excerpt.mp4"
         },
@@ -103,6 +111,10 @@
       "media_note": "Performance video · 9:18. Guitar: Klondike Steadman.",
       "links": [
         {
+          "label": "Full score (PDF)",
+          "url": "/assets/portfolio/scores/the-world-is-my-shelter-full-score.pdf"
+        },
+        {
           "label": "Open performance video",
           "url": "/assets/portfolio/the-world-is-my-shelter.mp4"
         },
@@ -123,7 +135,7 @@
       "title": "I wrote you a letter. (a letter is what I wrote to you.)",
       "category": "Two pianists, a typist, and electronics · 2025",
       "role": "Composer",
-      "description": "",
+      "description": "Rub the bass strings with your fingers at a moderate speed, producing a soft metallic shimmer, like smudging wet ink into the page.",
       "media": {
         "type": "video",
         "src": "/assets/portfolio/i-wrote-you-a-letter.mp4",
@@ -131,6 +143,10 @@
       },
       "media_note": "Performance video · 11:43. Performed by House on Fire.",
       "links": [
+        {
+          "label": "Full score (PDF)",
+          "url": "/assets/portfolio/scores/i-write-you-a-letter-full-score.pdf"
+        },
         {
           "label": "Open performance video",
           "url": "/assets/portfolio/i-wrote-you-a-letter.mp4"
@@ -143,7 +159,8 @@
           "label": "Work details",
           "url": "/i-wrote-you-a-letter/"
         }
-      ]
+      ],
+      "description_source": "/assets/portfolio/scores/i-write-you-a-letter-full-score.pdf#page=3"
     }
   ]
 }
