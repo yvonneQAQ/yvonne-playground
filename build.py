@@ -136,6 +136,7 @@ def render_block(block, page_title):
 render_page('home', 'homepage.template.html', 'index.html')
 render_page('about', 'about.template.html', 'about/index.html')
 render_page('audio-tools', 'audio-tools.template.html', 'audio-tools/index.html')
+render_page('tech', 'tech.template.html', 'tech/index.html')
 
 def exhibition_work(work, player, extra_links):
     work_id = escape(work['id'], quote=True)

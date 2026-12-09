@@ -1,0 +1,71 @@
+.entry-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px;
+  border: 1px solid #ded4e5;
+  border-radius: 6px;
+}
+.entry-switch a {
+  padding: 9px 18px;
+  border-radius: 3px;
+  color: #62536c;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.entry-switch a[aria-current="page"] { background: #77459b; color: #fff; }
+.entry-switch a:hover { background: #f3eef6; color: #653582; }
+.entry-switch a[aria-current="page"]:hover { background: #653582; color: #fff; }
+.sidebar > .entry-switch { margin-bottom: 30px; }
+.tech-shell { max-width: 1320px; margin: 0 auto; padding: 52px 56px 0; }
+.tech-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.tech-name { color: var(--purple); text-decoration: none; font-size: 21px; line-height: 1.5; }
+.tech-main { max-width: none; }
+.tech-intro { max-width: 840px; padding: 100px 0 84px; }
+.tech-eyebrow { margin: 0 0 16px; color: var(--purple); font-size: 14px; line-height: 1.7; }
+.tech-intro h1 { margin: 0 0 28px; font-size: clamp(48px, 6.5vw, 82px); font-weight: 400; line-height: 1.06; letter-spacing: -.045em; }
+.tech-summary { max-width: 640px; font-size: 20px; line-height: 1.7; margin: 0; color: #4e4753; }
+.tech-stack { margin: 24px 0 0; color: #62536c; font-size: 15px; line-height: 1.8; }
+.tech-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 26px; }
+.tech-links a { color: var(--purple); font-size: 15px; line-height: 1.7; text-decoration-thickness: 1px; }
+.tech-links a:hover { text-decoration: none; }
+.tech-projects { scroll-margin-top: 36px; }
+.tech-projects > h2,.tech-background h2 { margin: 0 0 30px; font-size: 23px; font-weight: 400; line-height: 1.5; }
+.tech-feature { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: 48px; align-items: center; padding: 32px 0 48px; border-top: 1px solid #ded4e5; }
+.tech-project-image { display: block; }
+.tech-project-image img { display: block; width: 100%; height: auto; background: #f7f4f8; }
+.tech-feature h3,.tech-project h3 { margin: 0 0 15px; font-size: 27px; font-weight: 400; line-height: 1.3; }
+.tech-feature h3 a,.tech-project h3 a { text-decoration: none; }
+.tech-feature h3 a:hover,.tech-project h3 a:hover { color: var(--purple); text-decoration: underline; }
+.tech-project-copy > p:not(.tech-eyebrow),.tech-project > p:not(.tech-eyebrow) { margin: 0; font-size: 16px; line-height: 1.8; color: #4e4753; }
+.tech-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.tech-project { padding-top: 28px; border-top: 1px solid #ded4e5; }
+.tech-project > .tech-project-image { margin-bottom: 24px; }
+.tech-project .tech-project-image img { aspect-ratio: 16 / 10; object-fit: contain; }
+.tech-project .tech-eyebrow { margin-bottom: 12px; }
+.tech-project h3 { font-size: 23px; }
+.tech-background { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: 48px; margin-top: 84px; padding-top: 32px; border-top: 1px solid #ded4e5; }
+.tech-background p { margin: 0 0 18px; font-size: 16px; line-height: 1.9; color: #4e4753; }
+.tech-footer { max-width: none; padding: 48px 0; margin-top: 64px; border-top: 1px solid #ded4e5; }
+.tech-footer h2 { font-size: 24px; font-weight: 400; margin: 0 0 16px; }
+.tech-footer > a { color: var(--purple); font-size: 18px; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .tech-shell { padding: 40px 36px 0; }
+  .tech-feature,.tech-background { gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-project-grid { gap: 24px; }
+}
+@media (max-width: 700px) {
+  .sidebar > .entry-switch { margin-bottom: 26px; }
+  .tech-shell { padding: 28px 24px 0; }
+  .tech-header { flex-wrap: wrap; gap: 20px; }
+  .tech-name { font-size: 19px; }
+  .tech-intro { padding: 64px 0 56px; }
+  .tech-summary { font-size: 18px; }
+  .tech-feature,.tech-background,.tech-project-grid { grid-template-columns: minmax(0, 1fr); }
+  .tech-feature { gap: 28px; padding-top: 24px; }
+  .tech-project-grid { gap: 40px; }
+  .tech-background { margin-top: 60px; gap: 0; }
+  .tech-footer { margin-top: 40px; }
+}
