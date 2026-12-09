@@ -72,7 +72,7 @@ Ephemeral Bloom’s owner-supplied score video is served from `dist/assets/portf
 
 The application portfolio also includes I Saw a Butterfly Nestled in a Bell, using the owner-supplied `Mixed_ThisWasNeverStill_1.mp4`. Its visible title identifies the work and the year 2023. The video and audio streams are preserved, with a web-friendly MP4 index and a still-frame poster.
 
-The application portfolio includes a 6:29 edited performance excerpt of We are too tired, like two sinking suns from Oracle Egg. The supplied export contained a long black, silent tail after the ending fade; the website uses a trimmed H.264 version while preserving the audio stream. The owner’s original file remains unchanged. Credits and the full-performance link accompany the excerpt.
+The application portfolio includes a 6:29 edited performance excerpt of We are too tired, like two sinking suns from Oracle Egg. The supplied export contained a long black, silent tail after the ending fade; the website uses a trimmed H.264 version while preserving the audio stream. The owner’s original file remains unchanged. Credits and the full-performance link accompany the excerpt. Its poster is a still from 3:03 of this edited excerpt, using a timestamped filename to refresh browser caches.
 
 The portfolio includes I wrote you a letter. (a letter is what I wrote to you.), commissioned and performed by House on Fire. The owner-supplied `Mixed_ThisWasNeverStill_2.mp4` is presented in full at 11:43, with a 720p H.264 web copy, the original AAC stereo audio stream, and a still-frame poster. The original file remains unchanged. The existing work title is retained, and the video identifies its instrumentation as two pianists, a typist, and electronics.
 
