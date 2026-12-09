@@ -60,6 +60,8 @@ Run `python3 build.py` after changing the content or template. The output is a s
 
 The homepage has a Music / Tech switch. Music keeps the existing homepage and all existing music routes. `/tech/` is a separate development and research landing page with the existing engineering projects, GitHub, résumé, and contact links. Edit `tech.template.html` for this page and `dist/tech.css` for its styles and the entrance switch. The shared music navigation, page templates, and stylesheet are unchanged.
 
+Tech follows the music application portfolio’s exhibition format: compact header, project jump links, large project images, and captions and links beneath each image. It reuses `dist/portfolio.css` unchanged, with a silver brushed-metal background and dark text scoped to `.tech-page` in `dist/tech.css`. Its stylesheet URLs include content hashes. The music portfolio retains its black background.
+
 ## Application portfolio
 
 The `/portfolio/` page is the application portfolio, separate from the existing Selected Works portal. Edit `application-portfolio.json` to add or reorder works; `application-portfolio.template.html` controls its introduction and layout. Both pages share the portfolio renderer in `build.py`.

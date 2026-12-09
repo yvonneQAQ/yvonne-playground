@@ -5,101 +5,128 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Audio software, real-time DSP, neural audio, and interactive systems by Yifeng Yvonne Yuan. Explore projects, source code, and résumé.">
   <link rel="canonical" href="https://yvonneyuansplayground.com/tech/">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#cdd1d6">
   <meta property="og:title" content="Tech | Yifeng Yvonne Yuan">
   <meta property="og:description" content="Audio software, real-time DSP, neural audio, and interactive systems.">
   <meta property="og:image" content="https://yvonneyuansplayground.com/assets/audio-tools/spekana-ui.png">
   <title>Tech | Yifeng Yvonne Yuan</title>
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/tech.css">
+  <link rel="stylesheet" href="/portfolio.css?v=17b3f348abd1">
+  <link rel="stylesheet" href="/tech.css?v=b1995be3f8ea">
 </head>
-<body class="tech-page">
+<body class="exhibition-page tech-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="tech-shell">
-    <header class="tech-header">
-      <a class="tech-name" href="/tech/">Yifeng Yvonne Yuan</a>
-      <div class="entry-switch" role="navigation" aria-label="Portfolio areas">
-        <a href="/">Music</a>
-        <a href="/tech/" aria-current="page">Tech</a>
-      </div>
-    </header>
-    <main id="main" class="tech-main">
-      <header class="tech-intro">
-        <p class="tech-eyebrow">Development &amp; research</p>
-        <h1>Building tools<br>for sound.</h1>
-        <p class="tech-summary">I develop audio tools and interactive sound systems, working across audio plugin development, real-time DSP, audio model training, and live performance.</p>
-        <p class="tech-stack">C++ / JUCE / Python / PyTorch / Max/MSP</p>
-        <div class="tech-links">
-          <a href="#projects">Explore projects</a>
-          <a href="https://github.com/yvonneQAQ">GitHub</a>
-          <a href="/assets/Yuan_Resume.pdf">Résumé</a>
-          <a href="mailto:yifengyuan@ucsb.edu">Contact</a>
-        </div>
-      </header>
-      <section id="projects" class="tech-projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Selected projects</h2>
-        <article class="tech-feature">
-          <div class="tech-project-copy">
-            <p class="tech-eyebrow">C++ / JUCE / Real-time DSP</p>
-            <h3><a href="/audio-tools/spekana/">SPEKANA</a></h3>
-            <p>A plugin that shows the spectrum of live audio and lets composers capture prominent frequencies as notes, review them on a staff, and export them as MIDI.</p>
-            <div class="tech-links">
-              <a href="/audio-tools/spekana/">View project</a>
-              <a href="https://github.com/yvonneQAQ/spekana-audio-plugin">Source code</a>
+  <header class="exhibition-header">
+    <a class="artist-name" href="/tech/">Yifeng Yvonne Yuan</a>
+    <h1 class="page-title">Tech</h1>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu <span aria-hidden="true">+</span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="/">Music</a>
+      <a href="https://github.com/yvonneQAQ">GitHub</a>
+      <a href="/assets/Yuan_Resume.pdf">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <nav class="portfolio-jump" aria-label="Jump to a selected project">
+      <a href="#spekana">SPEKANA</a>
+      <a href="#affective-envelope-follower">Affective Envelope Follower</a>
+      <a href="#glitch-voice">Glitch Voice</a>
+      <a href="#field-poetry">Field Poetry</a>
+    </nav>
+    <div class="exhibition-works">
+      <section class="exhibition-work" id="spekana" aria-labelledby="spekana-title">
+        <div class="work-inner">
+          <header class="work-heading">
+            <h2 id="spekana-title"><a href="/audio-tools/spekana/">SPEKANA</a></h2>
+            <p class="portfolio-kind">C++ / JUCE / Real-time DSP</p>
+          </header>
+          <div class="work-composition">
+            <figure class="work-film">
+              <div class="portfolio-player"><a class="tech-project-image" href="/audio-tools/spekana/" aria-label="Explore SPEKANA">
+            <img src="/assets/audio-tools/spekana-ui.png" width="1920" height="1292" alt="SPEKANA’s spectrogram, audio analysis charts, capture controls, and spectral peak list." fetchpriority="high">
+          </a></div>
+            </figure>
+            <div class="work-copy">
+              <p class="portfolio-description">A plugin that shows the spectrum of live audio and lets composers capture prominent frequencies as notes, review them on a staff, and export them as MIDI.</p>
+              <div class="portfolio-recording-links"><a href="/audio-tools/spekana/">View project</a>
+              <a href="https://github.com/yvonneQAQ/spekana-audio-plugin">Source code</a></div>
             </div>
           </div>
-          <a class="tech-project-image" href="/audio-tools/spekana/" aria-label="Explore SPEKANA">
-            <img src="/assets/audio-tools/spekana-ui.png" width="1920" height="1292" alt="SPEKANA’s spectrogram, audio analysis charts, capture controls, and spectral peak list." fetchpriority="high">
-          </a>
-        </article>
-        <div class="tech-project-grid">
-          <article class="tech-project">
-            <a class="tech-project-image" href="/audio-tools/affective-envelope-follower/" aria-label="Explore Affective Envelope Follower">
+        </div>
+      </section>
+      <section class="exhibition-work" id="affective-envelope-follower" aria-labelledby="affective-envelope-follower-title">
+        <div class="work-inner">
+          <header class="work-heading">
+            <h2 id="affective-envelope-follower-title"><a href="/audio-tools/affective-envelope-follower/">Affective Envelope Follower</a></h2>
+            <p class="portfolio-kind">Python / wav2vec 2.0 / OSC / Max/MSP</p>
+          </header>
+          <div class="work-composition">
+            <figure class="work-film">
+              <div class="portfolio-player"><a class="tech-project-image" href="/audio-tools/affective-envelope-follower/" aria-label="Explore Affective Envelope Follower">
               <img src="/assets/audio-tools/affective-envelope-follower/signal-flow.jpg" width="1280" height="720" loading="lazy" alt="Signal flow connecting live voice, wav2vec 2.0 analysis, OSC, and effect mapping in Max/MSP.">
-            </a>
-            <p class="tech-eyebrow">Python / wav2vec 2.0 / OSC / Max/MSP</p>
-            <h3><a href="/audio-tools/affective-envelope-follower/">Affective Envelope Follower</a></h3>
-            <p>A Glitch Voice prototype that uses a pretrained model to estimate arousal, valence, and dominance from a live microphone. The estimates become control signals for distortion, reverb, delay, and granulation in Max/MSP.</p>
-            <div class="tech-links">
-              <a href="/audio-tools/affective-envelope-follower/">View project</a>
-              <a href="https://github.com/yvonneQAQ/vad-emotion">Source code</a>
+            </a></div>
+            </figure>
+            <div class="work-copy">
+              <p class="portfolio-description">A Glitch Voice prototype that uses a pretrained model to estimate arousal, valence, and dominance from a live microphone. The estimates become control signals for distortion, reverb, delay, and granulation in Max/MSP.</p>
+              <div class="portfolio-recording-links"><a href="/audio-tools/affective-envelope-follower/">View project</a>
+              <a href="https://github.com/yvonneQAQ/vad-emotion">Source code</a></div>
             </div>
-          </article>
-          <article class="tech-project">
-            <a class="tech-project-image" href="/audio-tools/glitch-voice/" aria-label="Explore Glitch Voice">
+          </div>
+        </div>
+      </section>
+      <section class="exhibition-work" id="glitch-voice" aria-labelledby="glitch-voice-title">
+        <div class="work-inner">
+          <header class="work-heading">
+            <h2 id="glitch-voice-title"><a href="/audio-tools/glitch-voice/">Glitch Voice</a></h2>
+            <p class="portfolio-kind">RAVE / Max/MSP / Neural audio</p>
+          </header>
+          <div class="work-composition">
+            <figure class="work-film">
+              <div class="portfolio-player"><a class="tech-project-image" href="/audio-tools/glitch-voice/" aria-label="Explore Glitch Voice">
               <img src="/assets/audio-tools/glitch-voice-flow-burst.svg" width="720" height="480" loading="lazy" alt="Concept diagram showing grip pressure moving between sustained and burst-like vocal textures.">
-            </a>
-            <p class="tech-eyebrow">RAVE / Max/MSP / Neural audio</p>
-            <h3><a href="/audio-tools/glitch-voice/">Glitch Voice</a></h3>
-            <p>A live voice effect that uses models trained on sustained and burst-like vocal sounds. A pressure-sensitive controller lets the performer move between the two textures by changing their grip.</p>
-            <div class="tech-links"><a href="/audio-tools/glitch-voice/">View project</a></div>
-          </article>
-          <article class="tech-project">
-            <a class="tech-project-image" href="/fieldpoetry/" aria-label="Explore Field Poetry">
+            </a></div>
+            </figure>
+            <div class="work-copy">
+              <p class="portfolio-description">A live voice effect that uses models trained on sustained and burst-like vocal sounds. A pressure-sensitive controller lets the performer move between the two textures by changing their grip.</p>
+              <div class="portfolio-recording-links"><a href="/audio-tools/glitch-voice/">View project</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="exhibition-work" id="field-poetry" aria-labelledby="field-poetry-title">
+        <div class="work-inner">
+          <header class="work-heading">
+            <h2 id="field-poetry-title"><a href="/fieldpoetry/">Field Poetry</a></h2>
+            <p class="portfolio-kind">Arduino / C++ / Max/MSP / Sensors</p>
+          </header>
+          <div class="work-composition">
+            <figure class="work-film">
+              <div class="portfolio-player"><a class="tech-project-image" href="/fieldpoetry/" aria-label="Explore Field Poetry">
               <img src="/assets/audio-tools/field-poetry-exhibition.jpg" width="990" height="660" loading="lazy" alt="Field Poetry’s wooden sound box, with a clear lid revealing the Arduino and sensor wiring.">
-            </a>
-            <p class="tech-eyebrow">Arduino / C++ / Max/MSP / Sensors</p>
-            <h3><a href="/fieldpoetry/">Field Poetry</a></h3>
-            <p>A custom sound box that maps light, temperature, and humidity to filtering, event density, and delay. I built the Arduino circuit and programmed the Max patch.</p>
-            <div class="tech-links"><a href="/fieldpoetry/">View project</a></div>
-          </article>
+            </a></div>
+            </figure>
+            <div class="work-copy">
+              <p class="portfolio-description">A custom sound box that maps light, temperature, and humidity to filtering, event density, and delay. I built the Arduino circuit and programmed the Max patch.</p>
+              <div class="portfolio-recording-links"><a href="/fieldpoetry/">View project</a></div>
+            </div>
+          </div>
         </div>
       </section>
-      <section class="tech-background" aria-labelledby="background-title">
-        <h2 id="background-title">Background</h2>
-        <div><p>I develop audio tools and interactive sound systems, working across audio plugin development, real-time DSP, audio model training, and live performance. My tools include C++/JUCE, Python, PyTorch, and Max/MSP.</p>
+    </div>
+    <section class="tech-background" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <div><p>I develop audio tools and interactive sound systems, working across audio plugin development, real-time DSP, audio model training, and live performance. My tools include C++/JUCE, Python, PyTorch, and Max/MSP.</p>
 <p>I am a Ph.D. candidate in Computer Music at the University of California, Santa Barbara, and hold an M.S. in Media Arts and Technology from UCSB. My technical work is informed by a practice in composition, sound design, and critical listening.</p></div>
-      </section>
-      <footer class="tech-footer" id="contact">
-        <h2>Get in touch</h2>
-        <a href="mailto:yifengyuan@ucsb.edu">yifengyuan@ucsb.edu</a>
-        <div class="tech-links">
-          <a href="https://github.com/yvonneQAQ">GitHub</a>
-          <a href="/assets/Yuan_Resume.pdf">Résumé</a>
-          <a href="/">Music &amp; artistic work</a>
-        </div>
-      </footer>
-    </main>
-  </div>
+    </section>
+  </main>
+  <footer class="exhibition-footer" id="contact">
+    <a class="contact-email" href="mailto:yifengyuan@ucsb.edu">yifengyuan@ucsb.edu</a>
+    <div class="footer-bottom">
+      <div class="social-links"><a href="https://github.com/yvonneQAQ">GitHub</a><a href="/assets/Yuan_Resume.pdf">Résumé</a><a href="/">Music</a></div>
+      <a href="#main">Back to top</a>
+      <span>Yifeng Yvonne Yuan</span>
+    </div>
+  </footer>
+  <script src="/site.js" defer></script>
 </body>
 </html>
