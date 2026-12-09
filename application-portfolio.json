@@ -28,6 +28,33 @@
           "url": "/ephemeral-bloom/"
         }
       ]
+    },
+    {
+      "id": "butterfly-bell",
+      "short_title": "I Saw a Butterfly Nestled in a Bell",
+      "title": "I Saw a Butterfly Nestled in a Bell",
+      "category": "Stereo acousmatic music · 2023",
+      "role": "Composer",
+      "description": "A stereo acousmatic work inspired by ringing a bell at a Japanese Buddhist temple and imagining the small creatures that might live inside it. Recorded sounds are cut, granulated, and reshaped into an imagined sonic world.",
+      "media": {
+        "type": "video",
+        "src": "/assets/portfolio/butterfly-bell.mp4",
+        "poster": "/assets/portfolio/butterfly-bell-poster.jpg"
+      },
+      "links": [
+        {
+          "label": "Open video",
+          "url": "/assets/portfolio/butterfly-bell.mp4"
+        },
+        {
+          "label": "Listen on Bandcamp",
+          "url": "https://yvonneyuan.bandcamp.com/track/i-saw-a-butterfly-nestled-in-a-bell"
+        },
+        {
+          "label": "Programme note",
+          "url": "/butterflybell/"
+        }
+      ]
     }
   ]
 }

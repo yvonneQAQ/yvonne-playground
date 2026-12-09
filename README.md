@@ -62,6 +62,8 @@ The `/portfolio/` page is the application portfolio, separate from the existing 
 
 The first work is Ephemeral Bloom. Its owner-supplied score video is served from `dist/assets/portfolio/ephemeral-bloom-score-video.mp4` with native playback controls, fullscreen support and no autoplay. The supplied file was 1920 × 1080 despite its 4K filename. Video and audio streams were copied without re-encoding, with the MP4 index moved to the beginning for web playback. The page labels the score video as a preview and links to the existing Bandcamp recording and programme note/score excerpts.
 
+The application portfolio also includes I Saw a Butterfly Nestled in a Bell, using the owner-supplied `Mixed_ThisWasNeverStill_1.mp4`. Its visible title identifies the work and the year 2023. The video and audio streams are preserved, with a web-friendly MP4 index and a still-frame poster.
+
 ## Current migration boundary
 
 The `/selected-works/` portal presents four works for composition and media review: Project Zi, the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Content and recording links are maintained in `portfolio.json`; `portfolio.template.html` supplies the layout. Project Zi uses the owner's supplied 2024 campaign video, served locally as a 720p H.264 MP4 with its original AAC audio stream copied without re-encoding. The supplied picture includes its existing reference label and timecode. The other recordings remain embedded from YouTube and Bandcamp, with separate links to each recording and the existing score excerpts where available.
