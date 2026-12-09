@@ -66,6 +66,8 @@ The application portfolio also includes I Saw a Butterfly Nestled in a Bell, usi
 
 The application portfolio includes a 6:29 edited performance excerpt of We are too tired, like two sinking suns from Oracle Egg. The supplied export contained a long black, silent tail after the ending fade; the website uses a trimmed H.264 version while preserving the audio stream. The owner’s original file remains unchanged. Credits and the full-performance link accompany the excerpt.
 
+The fourth work is I wrote you a letter. (a letter is what I wrote to you.), commissioned and performed by House on Fire. The owner-supplied `Mixed_ThisWasNeverStill_2.mp4` is presented in full at 11:43, with a 720p H.264 web copy, the original AAC stereo audio stream, and a still-frame poster. The original file remains unchanged. The existing work title is retained, and the video identifies its instrumentation as two pianists, a typist, and electronics.
+
 ## Current migration boundary
 
 The `/selected-works/` portal presents four works for composition and media review: Project Zi, the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Content and recording links are maintained in `portfolio.json`; `portfolio.template.html` supplies the layout. Project Zi uses the owner's supplied 2024 campaign video, served locally as a 720p H.264 MP4 with its original AAC audio stream copied without re-encoding. The supplied picture includes its existing reference label and timecode. The other recordings remain embedded from YouTube and Bandcamp, with separate links to each recording and the existing score excerpts where available.

@@ -84,6 +84,34 @@
           "url": "/sinkingsuns/"
         }
       ]
+    },
+    {
+      "id": "i-wrote-you-a-letter",
+      "short_title": "I wrote you a letter.",
+      "title": "I wrote you a letter. (a letter is what I wrote to you.)",
+      "category": "Two pianists, a typist, and electronics · 2025",
+      "role": "Composer",
+      "description": "Commissioned by House on Fire, this work brings two pianists, a typist, and electronics into a shared performance. Projected text and close-up views of the typewriter place the act of writing alongside the piano performance.",
+      "media": {
+        "type": "video",
+        "src": "/assets/portfolio/i-wrote-you-a-letter.mp4",
+        "poster": "/assets/portfolio/i-wrote-you-a-letter-poster.jpg"
+      },
+      "media_note": "Performance video · 11:43. Performed by House on Fire.",
+      "links": [
+        {
+          "label": "Open performance video",
+          "url": "/assets/portfolio/i-wrote-you-a-letter.mp4"
+        },
+        {
+          "label": "YouTube recording",
+          "url": "https://www.youtube.com/watch?v=APUgi03JEpY"
+        },
+        {
+          "label": "Work details",
+          "url": "/i-wrote-you-a-letter/"
+        }
+      ]
     }
   ]
 }
