@@ -1,0 +1,33 @@
+{
+  "introduction": "Selected work in composition, electroacoustic music, and creative technology.",
+  "works": [
+    {
+      "id": "ephemeral-bloom",
+      "short_title": "Ephemeral Bloom",
+      "title": "Ephemeral Bloom",
+      "category": "For symphony orchestra · 2021",
+      "role": "Composer",
+      "description": "Inspired by Wang Wei’s poem Xin Yi Wu (The Magnolia Dale), Ephemeral Bloom traces the fleeting life of magnolia blossoms through orchestral colour. Low registers suggest ridges and mountains; brief woodwind phrases, trills, and breath sounds evoke buds and petals. Premiered by Seattle Festival Orchestra in 2024.",
+      "media": {
+        "type": "video",
+        "src": "/assets/portfolio/ephemeral-bloom-score-video.mp4",
+        "poster": "/assets/portfolio/ephemeral-bloom-score-poster.jpg"
+      },
+      "media_note": "Score-following video · Preview. Recording by Seattle Festival Orchestra.",
+      "links": [
+        {
+          "label": "Open score video",
+          "url": "/assets/portfolio/ephemeral-bloom-score-video.mp4"
+        },
+        {
+          "label": "Listen on Bandcamp",
+          "url": "https://yvonneyuan.bandcamp.com/track/ephemeral-bloom-for-symphonic-orchestra"
+        },
+        {
+          "label": "Programme note and score excerpts",
+          "url": "/ephemeral-bloom/"
+        }
+      ]
+    }
+  ]
+}

@@ -56,6 +56,12 @@ The deployment workflow uses GitHub's built-in token and requires no personal to
 
 Run `python3 build.py` after changing the content or template. The output is a standalone static site in `dist/`; it needs no database, framework, package install, or server-side code. Edit templates and JSON rather than the generated HTML. Styles, JavaScript, and media remain tracked in `dist/`. The build also generates `robots.txt`, `sitemap.xml`, and production canonical URLs.
 
+## Application portfolio
+
+The `/portfolio/` page is the application portfolio, separate from the existing Selected Works portal. Edit `application-portfolio.json` to add or reorder works; `application-portfolio.template.html` controls its introduction and layout. Both pages share the portfolio renderer in `build.py`.
+
+The first work is Ephemeral Bloom. Its owner-supplied score video is served from `dist/assets/portfolio/ephemeral-bloom-score-video.mp4` with native playback controls, fullscreen support and no autoplay. The supplied file was 1920 × 1080 despite its 4K filename. Video and audio streams were copied without re-encoding, with the MP4 index moved to the beginning for web playback. The page labels the score video as a preview and links to the existing Bandcamp recording and programme note/score excerpts.
+
 ## Current migration boundary
 
 The `/selected-works/` portal presents four works for composition and media review: Project Zi, the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Content and recording links are maintained in `portfolio.json`; `portfolio.template.html` supplies the layout. Project Zi uses the owner's supplied 2024 campaign video, served locally as a 720p H.264 MP4 with its original AAC audio stream copied without re-encoding. The supplied picture includes its existing reference label and timecode. The other recordings remain embedded from YouTube and Bandcamp, with separate links to each recording and the existing score excerpts where available.

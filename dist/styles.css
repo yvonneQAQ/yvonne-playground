@@ -245,3 +245,6 @@ footer p { margin:0 0 24px; }
   .tools-meta,.tools-figure figcaption { font-size:11px; }
   .signal-flow { grid-template-columns:1fr; }
 }
+
+/* Portfolio media caption */
+.portfolio-content .portfolio-media-note { margin:12px 0 0; font-size:14px; line-height:1.7; color:#625c68; }
