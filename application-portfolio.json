@@ -38,8 +38,8 @@
       "description": "I composed this work imagining myself as a painter of Chinese Shan Shui. The wide intervals in the lower register represent ridges and mountains. As for buds and petals, which are the short phrases, trills, and sound of breaths in the woodwinds.",
       "media": {
         "type": "video",
-        "src": "/assets/portfolio/ephemeral-bloom-score-video.mp4",
-        "poster": "/assets/portfolio/ephemeral-bloom-score-poster-0646.jpg"
+        "src": "/assets/portfolio/ephemeral-bloom-score-video.mp4?v=black-20261209",
+        "poster": "/assets/portfolio/ephemeral-bloom-score-poster-0646-black.jpg"
       },
       "media_note": "Score-following video · Preview. Recording by Seattle Festival Orchestra.",
       "links": [
@@ -49,7 +49,7 @@
         },
         {
           "label": "Open score video",
-          "url": "/assets/portfolio/ephemeral-bloom-score-video.mp4"
+          "url": "/assets/portfolio/ephemeral-bloom-score-video.mp4?v=black-20261209"
         },
         {
           "label": "Listen on Bandcamp",
