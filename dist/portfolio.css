@@ -31,6 +31,19 @@ main{max-width:1680px;margin:auto}
 .portfolio-player img{display:block;width:100%;height:auto}
 .portfolio-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .portfolio-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;color:var(--muted);background:#000;font-size:12px}
+.video-controls button{border:0;background:none;color:inherit;padding:5px 0;cursor:pointer;font-size:12px;white-space:nowrap}
+.video-controls button:hover{color:#fff}
+.video-controls input{accent-color:#bbb;cursor:pointer;min-width:0;height:20px;margin:0}
+.video-controls input:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.video-seek{flex:1 1 100px}
+.video-volume{width:68px}
+.video-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.video-status{font-size:12px;color:var(--muted);margin:0}
+.video-status:empty{display:none}
+.portfolio-player:fullscreen{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;padding:12px;background:#000}
+.portfolio-player:fullscreen video{min-height:0;max-height:calc(100dvh - 70px);object-fit:contain}
+.portfolio-player:fullscreen .video-controls{flex-shrink:0;width:100%}
 .portfolio-media-note{font-size:12px;line-height:1.7;color:var(--muted);max-width:840px;margin:15px 0 0}
 .work-copy{display:flex;align-items:flex-start;justify-content:space-between;gap:24px 7%;margin-top:15px}
 .portfolio-description{font:400 13px/1.8 var(--font);max-width:690px;margin:0;color:#b7b7b7}
@@ -44,6 +57,7 @@ main{max-width:1680px;margin:auto}
 .footer-bottom a{text-decoration:none}
 @media(max-width:1000px){.work-copy{gap:24px 5%}.portfolio-recording-links{max-width:250px}.portfolio-kind{max-width:48%}}
 @media(max-width:760px){
+ .video-controls{gap:8px;padding:10px 5vw}.video-seek{order:-1;flex-basis:100%;width:100%}.video-volume{width:52px}.video-fullscreen{margin-left:auto}
  .exhibition-header{flex-wrap:wrap;gap:13px 20px;padding:23px 5vw 16px}
  .artist-name{font-size:13px}.page-title{font-size:12px}
  .js .menu-toggle{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;margin-left:auto}
