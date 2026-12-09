@@ -80,7 +80,7 @@ The portfolio includes The World is My Shelter, commissioned and performed by gu
 
 The application portfolio links to complete scores for Ephemeral Bloom (45 pages), The World is My Shelter (13 pages), and I write you a letter (19 pages), stored in `dist/assets/portfolio/scores/`. These are unchanged copies of the composer’s unmasked originals. Use unmasked originals for public score links.
 
-We are too tired links to a 22-page score excerpt covering movements III-V, selected from physical pages 2-23 of `FullScore0920.pdf`. The preceding Electronic Interlude is omitted, and all retained notation content is unchanged. Label this PDF as an excerpt, never as the complete score. A newer Sibelius source exists but was not exported in this update. No score PDF has been located for Butterfly.
+We are too tired links to the owner-approved 26-page full score in `we-are-too-tired-full-score.pdf`: a title page and programme note followed by movements I-V and the Electronic Interlude. Movement IV uses the September 2026 residency revision. The PDF is an unchanged copy of the owner's latest supplied version, with biographies omitted. The previous 22-page III-V excerpt remains available at its existing URL for older links. A newer Sibelius source exists but was not exported in this update. No score PDF has been located for Butterfly.
 
 ## Current migration boundary
 
