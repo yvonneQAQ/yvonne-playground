@@ -218,6 +218,8 @@ render_portfolio('application-portfolio.json', 'application-portfolio.template.h
 suns = next(w for w in json.loads((ROOT / 'application-portfolio.json').read_text())['works']
             if w['id'] == 'we-are-too-tired')
 render_page('sinking-suns', 'sinking-suns.template.html', 'portfolio/we-are-too-tired/index.html', {
+    'portfolio_css_version': hashlib.sha256((ROOT / 'dist/portfolio.css').read_bytes()).hexdigest()[:12],
+    'portfolio_js_version': hashlib.sha256((ROOT / 'dist/portfolio.js').read_bytes()).hexdigest()[:12],
     'film_url': escape(suns['media']['src'], quote=True),
     'film_poster': escape(suns['media']['poster'], quote=True),
     'full_url': escape(next(l['url'] for l in suns['links'] if 'youtube.com' in l['url']), quote=True),
