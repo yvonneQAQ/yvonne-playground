@@ -126,3 +126,7 @@ The visual direction intentionally follows the current site: a white background,
 GitHub repository Settings → Pages must use **GitHub Actions** as the publishing source. Configure `yvonneyuansplayground.com` as the custom domain there before changing DNS. At Namecheap, the apex uses GitHub Pages' four A records and `www` is a CNAME to `yvonneqaq.github.io` (without the repository name). Use the current addresses in GitHub's custom-domain documentation, then verify HTTPS and enable **Enforce HTTPS** once GitHub's certificate is ready.
 
 The previous Sites deployment remains available as an older copy. Domain registration is separate from website hosting. The old Wix domain's permanent redirect and any Wix plan changes are separate follow-up work.
+
+## Oracle Egg performance page
+
+The page at /portfolio/we-are-too-tired/ is built from sinking-suns.template.html. The hero uses the same video, full-performance URL and score as the portfolio entry. The four cue links use seconds from the 6:29 edit. The 12-second Movement I listening example is from 02:02 in the full Oracle Egg recording. Assets for this page live in dist/assets/portfolio/sinking-suns/, including a waveform derived from the edited recording. When replacing the film, check the waveform, time links, cue thumbnails and duration together. The four detail photos are web exports, with camera metadata removed. Styles and player code are in dist/sinking-suns.css and dist/sinking-suns.js.

@@ -214,6 +214,18 @@ def render_portfolio(config, template, output, page_kind):
 render_portfolio('portfolio.json', 'portfolio.template.html', 'selected-works/index.html', 'selected-works')
 render_portfolio('application-portfolio.json', 'application-portfolio.template.html', 'portfolio/index.html', 'portfolio')
 
+# The performance page and portfolio use the same edited film and score.
+suns = next(w for w in json.loads((ROOT / 'application-portfolio.json').read_text())['works']
+            if w['id'] == 'we-are-too-tired')
+render_page('sinking-suns', 'sinking-suns.template.html', 'portfolio/we-are-too-tired/index.html', {
+    'film_url': escape(suns['media']['src'], quote=True),
+    'film_poster': escape(suns['media']['poster'], quote=True),
+    'full_url': escape(next(l['url'] for l in suns['links'] if 'youtube.com' in l['url']), quote=True),
+    'score_url': escape(next(l['url'] for l in suns['links'] if l['url'].endswith('.pdf')), quote=True),
+    'suns_css': hashlib.sha256((ROOT / 'dist/sinking-suns.css').read_bytes()).hexdigest()[:12],
+    'suns_js': hashlib.sha256((ROOT / 'dist/sinking-suns.js').read_bytes()).hexdigest()[:12],
+})
+
 works = json.loads((ROOT / 'works.json').read_text())
 sections = []
 category_by_path = {}
