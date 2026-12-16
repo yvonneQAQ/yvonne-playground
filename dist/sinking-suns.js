@@ -47,12 +47,17 @@
   const viewer = document.querySelector('dialog');
   if (!viewer.showModal) return;
   const detail = viewer.querySelector('img');
-  viewer.addEventListener('click', () => viewer.close());
+  const original = viewer.querySelector('.score-original');
+  viewer.addEventListener('click', e => {
+    if (e.target !== original) viewer.close();
+  });
   document.querySelectorAll('.photo, .original').forEach(link => link.addEventListener('click', e => {
     if (modified(e)) return;
     e.preventDefault();
     detail.src = link.href;
-    const photo = link.closest('.exhibition-work').querySelector('.photo');
+    const photo = link.matches('.photo') ? link : link.closest('.exhibition-work').querySelector('.photo');
+    original.hidden = !link.closest('#score');
+    if (!original.hidden) original.href = link.href;
     detail.alt = photo.dataset.originalAlt || photo.querySelector('img').alt;
     viewer.showModal();
   }));

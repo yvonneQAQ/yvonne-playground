@@ -40,6 +40,17 @@ main>*{grid-column:1/-1;min-width:0}
 :is(#tools,#bow,#pillow,#credits) .work-copy{padding-inline:0}
 #credits .portfolio-description{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 18px}
 
+/* Two facing pages. Their width ratio follows the source images at equal height. */
+.score-pair{display:grid;grid-template-columns:1.361fr 1.439fr;width:min(74%,1040px);margin:auto}
+.score-pair figure{margin:0;min-width:0}
+.score-pair .photo{background:#fff}
+.score-pair .photo:focus-visible{position:relative;z-index:1;outline-offset:2px}
+.score-pair .portfolio-media-note{margin:12px 0 0}
+.score-original{position:absolute;left:3vw;top:4px;padding-block:9px;cursor:pointer}
+@media(max-width:760px){
+ .score-pair{width:90%}
+}
+
 /* Match the light in the fabric across the stills. Keep full-size views in color. */
 #tools .photo img{filter:saturate(.8) brightness(1.12) contrast(1.03)}
 #bow .photo img{filter:saturate(.82) brightness(1.06)}
@@ -93,8 +104,13 @@ html:has(dialog[open]){overflow:hidden}
  #bow{padding-top:calc(11vw + 4.25rem)}
  #bow .work-copy{margin-left:calc(-10 / 12 * 100%)}
 }
-@media(max-width:420px){
+@media(max-width:480px){
  .portfolio-jump{justify-content:space-between;column-gap:8px}
+}
+@media(max-width:359px){
+ .portfolio-jump{display:grid;grid-template-columns:repeat(4,auto)}
+}
+@media(max-width:420px){
  #performance .portfolio-recording-links{max-width:240px}
 }
 
