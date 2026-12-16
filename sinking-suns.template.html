@@ -47,11 +47,18 @@
           <p class="portfolio-subtitle">Excerpts from two performances</p>
         </header>
         <figure class="work-film">
-          <div class="portfolio-player">
-            <video controls playsinline preload="metadata" poster="${film_poster}" aria-label="We are too tired, like two sinking suns">
-              <source src="${film_url}" type="video/mp4">
-              <a href="${film_url}">Open the performance excerpts</a>
-            </video>
+          <div class="film-slot">
+            <div class="portfolio-player">
+              <video controls playsinline preload="metadata" poster="${film_poster}" aria-label="We are too tired, like two sinking suns">
+                <source src="${film_url}" type="video/mp4">
+                <a href="${film_url}">Open the performance excerpts</a>
+              </video>
+              <div class="mini-actions">
+                <button class="film-return" type="button">↑ Back to video</button>
+                <button class="film-move" type="button" title="Move mini player to the top" aria-label="Move mini player to the top">↕</button>
+                <button class="film-close" type="button" aria-label="Pause and close mini player">×</button>
+              </div>
+            </div>
           </div>
           <figcaption class="portfolio-media-note">Katrina Agate and Jocelyne Chen, cellos · 10:43</figcaption>
         </figure>
@@ -68,22 +75,22 @@
           </div>
         </div>
         <nav class="moments film-stills" aria-label="Jump to a moment in the performance">
-          <a data-time="61" href="${film_url}#t=61">
+          <div>
             <img src="/assets/portfolio/sinking-suns/cue-61.jpg" alt="" width="376" height="198">
-            <span>1:01</span> First cellist
-          </a>
-          <a data-time="260" href="${film_url}#t=260">
+            <a data-time="61" href="${film_url}#t=61"><span>1:01</span> First cellist</a>
+          </div>
+          <div>
             <img src="/assets/portfolio/sinking-suns/cue-260.jpg" alt="" width="376" height="198">
-            <span>4:20</span> Second cellist
-          </a>
-          <a data-time="409" href="${film_url}#t=409">
+            <a data-time="260" href="${film_url}#t=260"><span>4:20</span> Second cellist</a>
+          </div>
+          <div>
             <img src="/assets/portfolio/sinking-suns/cue-409.jpg" alt="" width="376" height="198">
-            <span>6:49</span> Video feedback
-          </a>
-          <a data-time="570" href="${film_url}#t=570">
+            <a data-time="409" href="${film_url}#t=409"><span>6:49</span> Video feedback</a>
+          </div>
+          <div>
             <img src="/assets/portfolio/sinking-suns/cue-570.jpg" alt="" width="376" height="198">
-            <span>9:30</span> One cello
-          </a>
+            <a data-time="570" href="${film_url}#t=570"><span>9:30</span> One cello</a>
+          </div>
         </nav>
       </div>
     </section>
@@ -107,7 +114,7 @@
     <section id="tools" class="exhibition-work" aria-labelledby="tools-title">
       <div class="work-inner portrait">
         <header class="work-heading"><h2 id="tools-title">Tools</h2></header>
-        <a class="photo" href="/assets/portfolio/sinking-suns/tools.jpg"><img loading="lazy" src="/assets/portfolio/sinking-suns/tools.jpg" width="1500" height="2000" alt="Performance tools wrapped in strips of gauze, laid out on pale fabric."></a>
+        <div class="photo"><img loading="lazy" src="/assets/portfolio/sinking-suns/tools.jpg" width="1500" height="2000" alt="Performance tools wrapped in strips of gauze, laid out on pale fabric."></div>
         <div class="work-copy">
           <p class="portfolio-description">Two cellos. A plastic knife scraping against strings. Two Band-Aids muting the bow.</p>
         </div>
@@ -116,7 +123,7 @@
     <section id="bow" class="exhibition-work" aria-labelledby="bow-title">
       <div class="work-inner landscape">
         <header class="work-heading"><h2 id="bow-title">The bandaged bow</h2></header>
-        <a class="photo" href="/assets/portfolio/sinking-suns/bow.jpg"><img loading="lazy" src="/assets/portfolio/sinking-suns/bow.jpg" width="1920" height="1280" alt="A cello bow wrapped in small bandages, lying diagonally across a chair."></a>
+        <div class="photo"><img loading="lazy" src="/assets/portfolio/sinking-suns/bow.jpg" width="1920" height="1280" alt="A cello bow wrapped in small bandages, lying diagonally across a chair."></div>
         <div class="work-copy">
           <div class="portfolio-description">
             <p>I wondered what a cello might sound like if I bandaged its bow as I would a wound. I wrapped the bows in gauze and Band-Aids. With each stroke, I heard a small mechanical rhythm, <i>kada-kada, kada-kada</i>, like a train moving endlessly along its tracks. A rhythm I might otherwise have written into the score was already there in how I prepared the bow.</p>
@@ -146,7 +153,7 @@
     <section id="glove" class="exhibition-work" aria-labelledby="glove-title">
       <div class="work-inner landscape">
         <header class="work-heading"><h2 id="glove-title">The glove</h2></header>
-        <a class="photo glove-study" href="/assets/portfolio/sinking-suns/glove.jpg" aria-label="Gauze, tulle and a Seeed IMU on the bow hand. Open the original photograph." data-original-alt="A cellist holds the bow. A motion sensor sits beneath the gauze on the back of the hand.">
+        <div class="photo glove-study">
           <img loading="lazy" src="/assets/portfolio/sinking-suns/glove-study-soft.png" width="1536" height="1024" alt="Illustration of the cellist’s hand holding the bow. Tulle rises above a gauze wrap with a Seeed IMU underneath.">
           <svg viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
             <g class="leaders">
@@ -163,7 +170,7 @@
           <span class="gauze">Gauze</span>
           <span class="mesh">Tulle</span>
           <span class="imu">Seeed IMU</span>
-        </a>
+        </div>
         <div class="work-copy">
           <div class="portfolio-description">
             <p>I wanted each cellist’s bow hand to shape the live electronics. I sewed a Seeed XIAO nRF52840 Sense board into a glove. Its built-in inertial measurement unit (IMU) tracks the motion of the hand.</p>
@@ -172,7 +179,6 @@
           </div>
         </div>
         <div class="moments">
-          <a class="original" href="/assets/portfolio/sinking-suns/glove.jpg">Original photograph</a>
           <a data-time="369" href="${film_url}#t=369">6:09 The bow hand</a>
           <a data-time="409" href="${film_url}#t=409">6:49 Video feedback</a>
         </div>
@@ -181,7 +187,7 @@
     <section id="pillow" class="exhibition-work" aria-labelledby="pillow-title">
       <div class="work-inner landscape">
         <header class="work-heading"><h2 id="pillow-title">The pillow</h2></header>
-        <a class="photo" href="/assets/portfolio/sinking-suns/pillow.jpg"><img loading="lazy" src="/assets/portfolio/sinking-suns/pillow.jpg" width="2160" height="1440" alt="An embroidered pillow and a wrapped bow on a chair beside a cello veiled in fabric."></a>
+        <div class="photo"><img loading="lazy" src="/assets/portfolio/sinking-suns/pillow.jpg" width="2160" height="1440" alt="An embroidered pillow and a wrapped bow on a chair beside a cello veiled in fabric."></div>
         <div class="work-copy">
           <p class="portfolio-description">We made a pillow with an MP3 player inside. It plays Franz Schubert’s <i>Ave Maria</i>. <i>Ave Maria</i> is also the title of the fifth and final movement.</p>
         </div>
@@ -193,7 +199,7 @@
           <h2 id="credits-title">Credits</h2>
           <p class="portfolio-kind">BROILER Residency, Oracle Egg, Los Angeles · September 26, 2026</p>
         </header>
-        <a class="photo" href="/assets/portfolio/sinking-suns/stage.jpg"><img class="stage" loading="lazy" src="/assets/portfolio/sinking-suns/stage.jpg" width="1920" height="1012" alt="Two cellists on stage in front of hanging fabric, with a television beside them at Oracle Egg."></a>
+        <div class="photo"><img class="stage" loading="lazy" src="/assets/portfolio/sinking-suns/stage.jpg" width="1920" height="1012" alt="Two cellists on stage in front of hanging fabric, with a television beside them at Oracle Egg."></div>
         <div class="work-copy">
           <p class="portfolio-description">
             <span>Yifeng Yvonne Yuan, composition and live electronics</span>
@@ -218,9 +224,9 @@
       <span>${copyright}</span>
     </div>
   </footer>
-  <dialog aria-label="Image detail">
-    <button type="button" aria-label="Close image" autofocus>Close ×</button>
-    <a class="score-original" hidden target="_blank" rel="noopener">Open original ↗</a>
+  <dialog aria-label="Score detail">
+    <button type="button" aria-label="Close score" autofocus>Close ×</button>
+    <a class="score-original" target="_blank" rel="noopener">Open original ↗</a>
     <img alt="">
   </dialog>
   <script src="/site.js" defer></script>
