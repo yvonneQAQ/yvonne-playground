@@ -155,3 +155,27 @@ h3{margin:0;font-size:14px;font-weight:500}
  .specGroup{gap:9px}
  h1{font-size:11px;letter-spacing:.1em;gap:5px}
 }
+
+/* Fit the instrument to the work page without an inner scrollbar. Size by
+   width so the height reported to the containing page never feeds back. */
+body.embedded{display:block;min-height:0;overflow:hidden;font-size:10px}
+.embedded header,.embedded footer{display:none}
+.embedded main{width:100%;padding:4px 6px 6px}
+.embedded .graph{height:clamp(270px,42vw,324px);margin:8px 0}
+.embedded h2{font:400 11px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+.embedded .title{gap:3px 10px}
+.embedded h3{font-size:12px}
+.embedded :is(button,#movement,#restore,#instruction,.hint,#metrics button,#meaning,#sampleInfo,.specKey){font-size:10px}
+.embedded :is(#metrics small,.clock,.readout,.legend,#exportHint){font-size:9px}
+.embedded .bright{min-width:96px}
+.embedded .clock{gap:5px}
+.embedded :is(#spectrogram,#descriptors){margin-top:14px;padding-top:8px}
+.embedded .specKey{margin-top:5px}
+.embedded #seek{touch-action:pan-y pinch-zoom}
+@media(min-width:661px){
+ .embedded .specTools{flex-wrap:nowrap}
+ .embedded #sampleInfo{width:auto;min-width:0;gap:12px}
+ .embedded .specGroup{gap:14px}
+ .embedded #instruction{display:block}
+ .embedded .timing{margin-left:0}
+}

@@ -51,6 +51,18 @@ main>*{grid-column:1/-1;min-width:0}
  .score-pair{width:90%}
 }
 
+/* The analyzer stays close to the gesture that produced the sound. */
+#tools,#bow{padding-bottom:clamp(78px,12svh,152px)}
+#spekana .work-inner{width:min(80%,800px)}
+#spekana .work-heading{margin-bottom:18px}
+#spekana .portfolio-description{margin-top:10px}
+#spekana iframe{display:block;width:100%;height:540px;border:0}
+#spekana .portfolio-recording-links{margin-top:24px}
+@media(max-width:760px){
+ #spekana .work-inner{width:90%}
+ #spekana iframe{height:510px}
+}
+
 /* Match the light in the fabric across the stills. Keep full-size views in color. */
 #tools .photo img{filter:saturate(.8) brightness(1.12) contrast(1.03)}
 #bow .photo img{filter:saturate(.82) brightness(1.06)}
@@ -104,11 +116,12 @@ html:has(dialog[open]){overflow:hidden}
  #bow{padding-top:calc(11vw + 4.25rem)}
  #bow .work-copy{margin-left:calc(-10 / 12 * 100%)}
 }
-@media(max-width:480px){
+@media(max-width:540px){
  .portfolio-jump{justify-content:space-between;column-gap:8px}
 }
-@media(max-width:359px){
- .portfolio-jump{display:grid;grid-template-columns:repeat(4,auto)}
+@media(max-width:419px){
+ .portfolio-jump{display:grid;grid-template-columns:repeat(5,auto)}
+ .portfolio-jump a:last-child{grid-column:span 2;text-align:right}
 }
 @media(max-width:420px){
  #performance .portfolio-recording-links{max-width:240px}

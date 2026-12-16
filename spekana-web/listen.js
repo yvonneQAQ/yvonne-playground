@@ -2,7 +2,9 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const graph=$('graph'), seek=$('seek'), play=$('play');
-  const title=$('name').textContent, clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+  const frame=window.frameElement?.matches('iframe[data-spekana]') ? window.frameElement : null;
+  const title=frame?.dataset.spekana || $('name').textContent;
+  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
   const rate=44100, seconds=60;
   let result, clip, context, clipGain=1, time=0;
   let source, sourceVolume, startedAt, animation, canvasBox, loading=false;
@@ -260,6 +262,7 @@
     source.onended=null;
     source.stop(fade(sourceVolume));
     source=null;setTransport();render(position);
+    frame?.dispatchEvent(new Event('spekana:stop'));
   }
   function jump(position) {
     if(!clip||loading) return;
@@ -283,8 +286,10 @@
       source.connect(sourceVolume).connect(context.destination);
       source.onended=()=>{
         cancelAnimationFrame(animation);source=null;setTransport();render(clip.duration);
+        frame?.dispatchEvent(new Event('spekana:stop'));
       };
       startedAt=now-time;source.start(now,time);setTransport();animate();
+      frame?.dispatchEvent(new CustomEvent('spekana:play',{detail:{excerpt:$('restore').hidden}}));
     } catch { $('message').textContent='Tap Play sound again to enable audio.'; }
   }
   async function load(file) {
@@ -320,7 +325,7 @@
       seek.max=clip.duration;
       const selected=file?data.peaks.findIndex(p=>p.length>=3):0;
       const fallback=selected<0?data.peaks.findIndex(p=>p.length):selected;
-      const t=file?(fallback<0?0:(fallback*512+2048)/rate):3.3;
+      const t=file?(fallback<0?0:(fallback*512+2048)/rate):(frame?0:3.3);
       render(t);paintField();status.textContent='';
     } catch(error) {
       console.error(error);
@@ -378,6 +383,19 @@
     else if(view==='spectrogram'&&e.pointerType==='mouse'){hover=point(e);cursor()}
   };
   seek.onpointerleave=()=>{if(hover){hover=null;cursor()}};
+  if(frame){
+    document.body.classList.add('embedded');
+    // Only the built-in sound is shared with the host page.
+    frame.addEventListener('spekana:toggle',e=>{
+      if(!clip||loading||!$('restore').hidden)return;
+      e.preventDefault();
+      toggle();
+    });
+    frame.addEventListener('spekana:pause',freeze);
+    new ResizeObserver(([entry])=>{
+      frame.style.height=Math.ceil(entry.contentRect.height)+'px';
+    }).observe(document.body);
+  }
   new ResizeObserver(paintField).observe(graph);
   switchView(view);
   load(null);

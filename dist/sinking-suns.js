@@ -4,19 +4,33 @@
   const clip = document.querySelector('audio');
   const listen = document.querySelector('.listen');
   const player = film.closest('.portfolio-player');
-  film.addEventListener('play', () => clip.pause());
-  clip.addEventListener('play', () => {
+  const instrument = document.querySelector('#spekana iframe');
+  let playingExcerpt = false;
+  const updateLabel = () => {
+    listen.textContent = playingExcerpt || !clip.paused ? 'Pause Movement I excerpt' : 'Play Movement I excerpt (0:12)';
+  };
+  // Use one transport for the bow recording and the graph. Keep native audio
+  // available while the lazy frame loads or is analyzing a different file.
+  const pauseTool = () => instrument.dispatchEvent(new Event('spekana:pause'));
+  film.addEventListener('play', () => { clip.pause(); pauseTool(); });
+  clip.addEventListener('play', () => { film.pause(); pauseTool(); updateLabel(); });
+  clip.addEventListener('pause', updateLabel);
+  instrument.addEventListener('spekana:play', e => {
     film.pause();
-    listen.textContent = 'Pause Movement I excerpt';
+    clip.pause();
+    playingExcerpt = e.detail.excerpt;
+    updateLabel();
   });
-  clip.addEventListener('pause', () => {
-    listen.textContent = 'Play Movement I excerpt (0:12)';
+  instrument.addEventListener('spekana:stop', () => {
+    playingExcerpt = false;
+    updateLabel();
   });
   const modified = e => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
   listen.addEventListener('click', async e => {
     if (modified(e)) return;
     e.preventDefault();
     if (!clip.paused) { clip.pause(); return; }
+    if (!instrument.dispatchEvent(new Event('spekana:toggle', {cancelable:true}))) return;
     film.pause();
     try { await clip.play(); }
     catch (err) { if (err.name !== 'AbortError') location.href = listen.href; }
