@@ -66,16 +66,16 @@
       "id": "we-are-too-tired",
       "short_title": "We are too tired, like two sinking suns",
       "title": "We are too tired, like two sinking suns",
-      "subtitle": "Performance excerpt",
+      "subtitle": "Excerpts from two performances",
       "category": "Two cellists, live electronics, moving images, and installation · 2026",
       "role": "Composer",
       "description": "We are too tired, like two sinking suns is a meditation on the exhaustion of the modern soul. When productivity is internalized, we become a machine that cannot find the \"off\" switch.",
       "media": {
         "type": "video",
-        "src": "/assets/portfolio/we-are-too-tired-excerpt.mp4",
-        "poster": "/assets/portfolio/we-are-too-tired-poster-0303.jpg"
+        "src": "/assets/portfolio/we-are-too-tired-excerpt.mp4?v=636418b7fd56",
+        "poster": "/assets/portfolio/we-are-too-tired-poster-0741.jpg"
       },
-      "media_note": "Edited excerpt · 6:29. Recorded at Oracle Egg on September 26, 2026. Katrina Agate and Jocelyne Chen, cellists; Zhifan Guo, scenic and prop design. Video and audio by Eli Klausner.",
+      "media_note": "10:43 · Katrina Agate and Jocelyne Chen, cellists. Oracle Egg performance, Los Angeles, September 26, 2026 · Scenic and prop design by Zhifan Guo. Video and audio by Eli Klausner.",
       "links": [
         {
           "label": "Inside the performance",
@@ -86,8 +86,8 @@
           "url": "/assets/portfolio/scores/we-are-too-tired-full-score.pdf"
         },
         {
-          "label": "Open excerpt",
-          "url": "/assets/portfolio/we-are-too-tired-excerpt.mp4"
+          "label": "Open excerpts",
+          "url": "/assets/portfolio/we-are-too-tired-excerpt.mp4?v=636418b7fd56"
         },
         {
           "label": "Full performance on YouTube",

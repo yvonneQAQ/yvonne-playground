@@ -21,7 +21,18 @@
     try { await clip.play(); }
     catch (err) { if (err.name !== 'AbortError') location.href = listen.href; }
   });
-  document.querySelectorAll('a[data-time]').forEach(link => {
+  // Direct links from the work sample open on the requested frame, ready to play.
+  const cues = [...document.querySelectorAll('a[data-time]')];
+  const cueFromHash = () => {
+    const cue = cues.find(link => link.hash === location.hash);
+    if (!cue) return;
+    film.currentTime = Number(cue.dataset.time);
+    player.scrollIntoView({block:'center', behavior:'instant'});
+  };
+  window.addEventListener('hashchange', cueFromHash);
+  if (film.readyState) cueFromHash();
+  else film.addEventListener('loadedmetadata', cueFromHash, {once:true});
+  cues.forEach(link => {
     link.addEventListener('click', async e => {
       if (modified(e)) return;
       e.preventDefault();

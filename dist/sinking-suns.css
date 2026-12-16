@@ -64,8 +64,8 @@ main>*{grid-column:1/-1;min-width:0}
  .film-stills{grid-area:1/1/3/2;grid-template-columns:1fr;align-self:start;width:100%;margin:0;gap:12px}
  .film-stills a{display:grid;grid-template-columns:auto 1fr;text-align:right}
  .film-stills img{grid-column:1/-1}
- .film-stills [data-time="87"] img{aspect-ratio:5/4}
- .film-stills [data-time="130"] img{aspect-ratio:5/2}
+ .film-stills a:nth-child(2) img{aspect-ratio:5/4}
+ .film-stills a:nth-child(3) img{aspect-ratio:5/2}
 }
 dialog{max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;cursor:zoom-out;background:#000}
 dialog::backdrop{background:#000}
