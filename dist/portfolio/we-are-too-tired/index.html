@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://yvonneyuansplayground.com/assets/portfolio/sinking-suns/stage.jpg">
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="/portfolio.css?v=17b3f348abd1">
-  <link rel="stylesheet" href="/sinking-suns.css?v=b55d6d111852">
+  <link rel="stylesheet" href="/sinking-suns.css?v=476e4bcd6225">
 </head>
 <body class="exhibition-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -99,17 +99,35 @@
       </div>
     </section>
     <section id="glove" class="exhibition-work" aria-labelledby="glove-title">
-      <div class="work-inner portrait">
+      <div class="work-inner landscape">
         <header class="work-heading"><h2 id="glove-title">The glove</h2></header>
-        <a class="photo" href="/assets/portfolio/sinking-suns/glove.jpg"><img loading="lazy" src="/assets/portfolio/sinking-suns/glove.jpg" width="1680" height="2240" alt="A cellist holds the bow. A motion sensor sits beneath the gauze on the back of the hand."></a>
+        <a class="photo glove-study" href="/assets/portfolio/sinking-suns/glove.jpg" aria-label="Gauze, tulle and a Seeed IMU on the bow hand. Open the original photograph." data-original-alt="A cellist holds the bow. A motion sensor sits beneath the gauze on the back of the hand.">
+          <img loading="lazy" src="/assets/portfolio/sinking-suns/glove-study.png" width="1536" height="1024" alt="Illustration of the cellist’s hand holding the bow. Tulle rises above a gauze wrap with a Seeed IMU underneath.">
+          <svg viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+            <g class="leaders">
+              <path d="M584 354 L743 145 H897"/>
+              <path class="wide" d="M96 303 H244 L406 506 M105 962 H318 L537 589"/>
+              <path class="narrow" d="M96 303 H284 L406 506 M105 962 H430 L537 589"/>
+            </g>
+            <g class="points">
+              <circle cx="406" cy="506" r="4"/>
+              <circle cx="584" cy="354" r="4"/>
+              <circle cx="537" cy="589" r="4"/>
+            </g>
+          </svg>
+          <span class="gauze">Gauze</span>
+          <span class="mesh">Tulle</span>
+          <span class="imu">Seeed IMU</span>
+        </a>
         <div class="work-copy">
           <div class="portfolio-description">
-            <p>I wanted each cellist’s bow hand to shape the live electronics. I sewed an inertial measurement unit (IMU) into a glove.</p>
+            <p>I wanted each cellist’s bow hand to shape the live electronics. I sewed a Seeed XIAO nRF52840 Sense board into a glove. Its built-in inertial measurement unit (IMU) tracks the motion of the hand.</p>
             <p>On my computer, I used Python to smooth the acceleration data and send it to Max/MSP over OSC. I also trained a random forest classifier to distinguish bowing from pizzicato.</p>
             <p>In Max/MSP, I spent hours adjusting how the players’ hand movements controlled audio distortion and the video feedback on an old television. I could change the character of a passage without changing a single note.</p>
           </div>
         </div>
         <div class="moments">
+          <a class="original" href="/assets/portfolio/sinking-suns/glove.jpg">Original photograph</a>
           <a data-time="87" href="/assets/portfolio/we-are-too-tired-excerpt.mp4#t=87">1:27 The bow hand</a>
           <a data-time="130" href="/assets/portfolio/we-are-too-tired-excerpt.mp4#t=130">2:10 Video feedback</a>
         </div>
@@ -158,6 +176,6 @@
   <dialog aria-label="Photograph detail"><button type="button" aria-label="Close photograph" autofocus>Close ×</button><img alt=""></dialog>
   <script src="/site.js" defer></script>
   <script src="/portfolio.js?v=b2540efb4ea4" defer></script>
-  <script src="/sinking-suns.js?v=1630139f7cb2" defer></script>
+  <script src="/sinking-suns.js?v=67bd580c64f7" defer></script>
 </body>
 </html>

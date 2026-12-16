@@ -18,3 +18,23 @@ html:has(dialog[open]){overflow:hidden}
  .moments{margin:14px 5vw 0;font-size:11px}
  .portrait,.landscape{max-width:100%}
 }
+
+/* Keep labels in the page font while the photograph and leader lines scale together. */
+.glove-study{position:relative;background:#000}
+.glove-study svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.leaders path{fill:none;stroke:#d5d5d5;stroke-width:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.2px #000)}
+.points circle{fill:#171717;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.glove-study span{position:absolute;transform:translateY(calc(-100% - 7px));font:400 13px/1.1 var(--font);color:var(--ink);white-space:nowrap}
+.gauze{left:6.25%;top:29.59%}
+.mesh{right:41.6%;top:14.16%}
+.imu{left:6.84%;top:93.95%}
+.leaders .narrow{display:none}
+@media(max-width:460px){
+ .leaders .wide{display:none}
+ .leaders .narrow{display:inline}
+}
+@media(max-width:760px){
+ .glove-study span{font-size:12px;transform:translateY(calc(-100% - 5px))}
+ .points circle{r:7px}
+ .leaders path{stroke-width:.85}
+}
