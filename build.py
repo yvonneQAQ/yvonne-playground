@@ -1,4 +1,5 @@
 """Build the portfolio pages from shared navigation and editable content."""
+from base64 import b64encode
 from pathlib import Path
 from html import escape
 from string import Template
@@ -226,6 +227,17 @@ render_page('sinking-suns', 'sinking-suns.template.html', 'portfolio/we-are-too-
     'score_url': escape(next(l['url'] for l in suns['links'] if l['url'].endswith('.pdf')), quote=True),
     'suns_css': hashlib.sha256((ROOT / 'dist/sinking-suns.css').read_bytes()).hexdigest()[:12],
     'suns_js': hashlib.sha256((ROOT / 'dist/sinking-suns.js').read_bytes()).hexdigest()[:12],
+})
+
+# Bundle the analyzer with the same 12 seconds heard on the performance page.
+instrument = ROOT / 'spekana-web'
+render_page('spekana-web', 'spekana-web/instrument.html', 'audio-tools/spekana/web/index.html', {
+    'app_css': (instrument / 'instrument.css').read_text(),
+    'mir_js': (instrument / 'mir.js').read_text(),
+    'analysis_js': (instrument / 'analysis.js').read_text(),
+    'listen_js': (instrument / 'listen.js').read_text(),
+    'engine_base64': b64encode((instrument / 'github-core/core.wasm').read_bytes()).decode('ascii'),
+    'clip_base64': b64encode((ROOT / 'dist/assets/portfolio/sinking-suns/movement-i.mp3').read_bytes()).decode('ascii'),
 })
 
 works = json.loads((ROOT / 'works.json').read_text())

@@ -1,0 +1,171 @@
+// Local WebAssembly adapter for SPEKANA v2.0.0. Pinned upstream blocks are
+// inserted by compile.py. BUILD_REFERENCE instead uses the native plug-in processor.
+#include <cmath>
+#include <array>
+#include <algorithm>
+#include <vector>
+#include <cstring>
+#include <cstdlib>
+#include <new>
+#ifdef BUILD_REFERENCE
+#include "PluginProcessor.h"
+#define AudioPluginAudioProcessorEditor WebDescriptorReader
+#define API(name) extern "C"
+#else
+#define API(name) extern "C" __attribute__((export_name(#name)))
+void* operator new(size_t n){auto p=std::malloc(n); if(!p)__builtin_trap(); return p;}
+void operator delete(void* p) noexcept {std::free(p);}
+void operator delete(void* p,size_t) noexcept {std::free(p);}
+_LIBCPP_BEGIN_NAMESPACE_STD
+[[noreturn]] void __libcpp_verbose_abort(const char*,...){__builtin_trap();}
+_LIBCPP_END_NAMESPACE_STD
+// The web renderer processes a clip on one thread, with no audio host or editor.
+namespace juce {
+  using uint8=unsigned char;
+  template<class T> T jlimit(T a,T b,T x){return std::clamp(x,a,b);}
+  template<class T> T jmin(T a,T b){return std::min(a,b);}
+  template<class T> T jmax(T a,T b){return std::max(a,b);}
+  template<class T> T jmap(T x,T a,T b){return a+x*(b-a);}
+  template<class T> T jmap(T x,T a,T b,T c,T d){return c+(x-a)*(d-c)/(b-a);}
+  struct SpinLock { struct ScopedLockType { explicit ScopedLockType(SpinLock&){} }; };
+  struct Decibels {static float gainToDecibels(float x,float lo){return x>0?std::max(lo,20.f*std::log10(x)):lo;}};
+}
+template<class T> struct Cell {
+  T v{}; T load() const{return v;} void store(T x){v=x;}
+};
+struct Block {
+  int channels; float* data;
+  int getNumChannels()const{return channels;}
+  int getNumSamples()const{return 512;}
+  const float* getReadPointer(int c)const{return data+512*c;}
+};
+struct AudioPluginAudioProcessor {
+  @@config@@
+  using Spectrum=std::array<float,kFftSize/2>;
+  using Peaks=std::array<float,kNumNoisyPeaks>;
+  Peaks topFrequenciesHz{},topResidualsDb{},topPeakLevelsDbFs{};
+  Spectrum smoothedMagnitudes{},smoothedMagnitudesDb{},residualDb{},envelopeDb{};
+  std::array<float,kFftSize> fifo{};
+  int fifoIndex=0,analysisSampleCounter=0;
+  double currentSampleRate=44100;
+  std::array<float,2*kFftSize> fftBuffer{};
+  Cell<float> inputLevelDb,stereoPanEnergy,peakDetectionThresholdDbFs;
+  Cell<bool> stereoPanAvailable,bassBoostMode;
+  juce::SpinLock peakLock,fftLock;
+  float getInputLevelDb()const{return inputLevelDb.load();}
+  float getStereoPanEnergy()const{return stereoPanEnergy.load();}
+  bool getStereoPanAvailable()const{return stereoPanAvailable.load();}
+  double getSampleRate()const{return currentSampleRate;}
+  void updateAutoOnsetDetector(float){} // No automatic note segmentation in the browser.
+  void runFftAndFindPeaks();
+  void pushSample(float);
+  void process(Block buffer){
+    int totalNumInputChannels=buffer.channels;
+    @@process@@
+  }
+  // Portable unity-gain Hann window and radix-2 FFT in place of the JUCE backend.
+  struct Hann {
+    float weight[kFftSize];
+    Hann(){
+      float sum=0;
+      for(int i=0;i<kFftSize;i++){
+        weight[i]=float(.5-.5*std::cos(float(2*i)*3.14159265358979323846f/(kFftSize-1)));
+        sum+=weight[i];
+      }
+      for(auto& w:weight) w*=kFftSize/sum;
+    }
+    void multiplyWithWindowingTable(float* x,int n){for(int i=0;i<n;i++)x[i]*=weight[i];}
+  } window;
+  struct FFT {
+    double x[kFftSize],y[kFftSize],cs[kFftSize/2],sn[kFftSize/2];
+    int rev[kFftSize];
+    FFT(){
+      for(int i=0;i<kFftSize;i++){
+        int j=i,r=0;for(int k=0;k<kFftOrder;k++){r=(r<<1)|(j&1);j>>=1;}rev[i]=r;
+        if(i<kFftSize/2){double a=-6.283185307179586*i/kFftSize;cs[i]=std::cos(a);sn[i]=std::sin(a);}
+      }
+    }
+    void performFrequencyOnlyForwardTransform(float* a) {
+      for(int i=0;i<kFftSize;i++){x[rev[i]]=a[i];y[i]=0;}
+      for(int n=2;n<=kFftSize;n+=n)for(int i=0;i<kFftSize;i+=n)
+        for(int j=0;j<n/2;j++){
+          int l=i+j,r=l+n/2,k=j*(kFftSize/n);
+          double u=x[r]*cs[k]-y[r]*sn[k],v=x[r]*sn[k]+y[r]*cs[k];
+          x[r]=x[l]-u;y[r]=y[l]-v;x[l]+=u;y[l]+=v;
+        }
+      for(int i=0;i<kFftSize/2;i++)a[i]=float(std::sqrt(x[i]*x[i]+y[i]*y[i]));
+    }
+  } fft;
+};
+@@processor@@
+#endif
+@@detail_type@@
+struct AudioPluginAudioProcessorEditor {
+  static constexpr int kFftSize=2048,kNumNoisyPeaks=10;
+  AudioPluginAudioProcessor& processorRef;
+  std::array<float,1024> latestSpectrum{},previousDetailSpectrum{};
+  std::array<float,10> topFreqsForDrawing{},topMagsForDrawing{},levels{};
+  bool hasPreviousDetailSpectrum=false;
+  double autoStartWallTimeSeconds=0;
+  int getActivePeakCount() const{return 10;}
+  DetailAnalysisFrame calculateDetailAnalysisFrame(double);
+};
+@@detail@@
+@@conversion@@
+static int semitone(float freqHz){
+  @@pitch@@
+  return midiNote;
+}
+static float pcm[1024],output[40],features[12];
+static AudioPluginAudioProcessor* processor=nullptr;
+static AudioPluginAudioProcessorEditor* reader=nullptr;
+API(input) float* input(){return pcm;}
+// Expose the complete positive half of the existing FFT for visualization.
+// The browser reads it before pushing the next block.
+#ifndef BUILD_REFERENCE
+API(image) float* image(){return processor->fftBuffer.data();}
+#endif
+API(reset) void reset(float threshold,int bass){
+  delete reader;delete processor; processor=new AudioPluginAudioProcessor();
+  reader=new AudioPluginAudioProcessorEditor{*processor};
+#ifdef BUILD_REFERENCE
+  processor->setRateAndBufferSizeDetails(44100,512);
+  processor->prepareToPlay(44100,512);
+  processor->setBassBoostMode(bass!=0);
+  processor->setPeakDetectionThresholdDbFs(threshold);
+#else
+  processor->peakDetectionThresholdDbFs.store(threshold);
+  processor->bassBoostMode.store(bass!=0);
+#endif
+}
+API(advance) float* advance(int channels){
+  auto& f=reader->topFreqsForDrawing;
+  auto& m=reader->topMagsForDrawing;
+  auto& l=reader->levels;
+#ifdef BUILD_REFERENCE
+  float* planes[]={pcm,pcm+512};
+  juce::AudioBuffer<float> block(planes,channels,512);
+  juce::MidiBuffer midi;processor->processBlock(block,midi);
+  processor->getSpectrumCopy(reader->latestSpectrum);
+  processor->getTopPeaksCopy(f,m,l);
+#else
+  processor->process({channels,pcm});
+  reader->latestSpectrum=processor->smoothedMagnitudesDb;
+  f=processor->topFrequenciesHz;m=processor->topResidualsDb;l=processor->topPeakLevelsDbFs;
+#endif
+  const auto intensity=calculatePartialIntensities(f,l,10);
+  for(int i=0;i<10;i++){
+    output[4*i]=f[i];output[4*i+1]=l[i];output[4*i+2]=f[i]>0?semitone(f[i]):-1;
+    output[4*i+3]=midiVelocityForPartialIntensity(intensity[i]);
+  }
+  return output;
+}
+API(detail) float* detail(){
+  auto frame=reader->calculateDetailAnalysisFrame(0);
+  @@cc@@
+  float raw[]={frame.centroidHz,frame.rmsDb,frame.spectralFlux,frame.spectralSpreadHz,
+    frame.spectralFlatness,frame.stereoPanEnergy,float(centroid),float(rms),float(flux),float(spread),
+    float(flatness),float(stereoEnergy)};
+  std::copy_n(raw,12,features);
+  return features;
+}

@@ -11,6 +11,11 @@
           "text": "I built SPEKANA to turn the pitches I hear in complex textures into material I can compose with. The plugin analyzes live audio from a DAW, displays the spectrum and its most prominent peaks, and lets me capture those peaks as a chord."
         },
         {
+          "type": "download",
+          "text": "Try SPEKANA in your browser",
+          "src": "/audio-tools/spekana/web/"
+        },
+        {
           "type": "heading",
           "text": "ADC 2026 interactive poster"
         },

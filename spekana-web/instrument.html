@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SPEKANA Web — Yifeng Yvonne Yuan</title>
+<link rel="canonical" href="${canonical_url}">
+<meta name="description" content="Listen to a cello excerpt from We are too tired, like two sinking suns or open your own recording. Explore the spectrogram and export MIR measurements as MIDI CC or CSV.">
+<meta name="theme-color" content="#000000">
+<!-- SPEKANA Web source and analysis module license at https://github.com/yvonneQAQ/yvonne-playground/tree/main/spekana-web -->
+<style>${app_css}</style>
+</head>
+<body data-view="spectrogram">
+<header>
+  <h1><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M1 11v3M4 9v7M7 4v15M10 8v8M13 1v22M16 6v14M19 10v6M22 5v14M25 8v8M28 11v3M31 12v1"/></svg>SPEKANA</h1>
+  <a href="/audio-tools/spekana/" target="_blank" rel="noopener">About the plug-in <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <div class="source">
+    <div class="title"><h2 id="name">We are too tired, like two sinking suns.</h2><span id="movement">Movement I</span></div>
+    <div class="files"><button id="restore" hidden>Cello excerpt</button>
+    <input type="file" id="audio" hidden accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.ogg,.flac">
+    <button id="open" title="Choose a local recording. Up to the first 60 seconds."><svg viewBox="0 0 18 18"><path d="M2 6h14v9H2zM2 6V3h5l2 3"/></svg>Open audio</button></div>
+  </div>
+  <div class="graph" id="graph">
+    <div id="metrics" aria-label="Select a descriptor"></div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <canvas id="head" aria-hidden="true"></canvas>
+    <input id="seek" type="range" min="0" max="12" value="3.3" step=".001" aria-label="Choose a moment in the spectrogram">
+  </div>
+  <div class="transport">
+    <button id="play" class="bright" disabled><svg viewBox="0 0 18 18" class="solid"><path id="symbol" d="M5 3L15 9 5 15Z"/></svg><span>Play sound</span></button>
+    <nav class="views" aria-label="Analysis view">
+      <button id="spectrogramView" aria-controls="spectrogram" aria-pressed="true">Spectrogram</button>
+      <button id="mirView" aria-controls="descriptors" aria-pressed="false" title="Music information retrieval">MIR</button>
+    </nav>
+    <div class="timing">
+      <button id="rewind" aria-label="Return to the beginning" title="Return to the beginning" disabled><svg viewBox="0 0 18 18" class="solid"><path d="M3 3h1.5v12H3zM14 3 5 9l9 6Z"/></svg></button>
+      <span class="clock"><output id="elapsed">0:03.30</output><span aria-hidden="true">/</span><span id="duration">0:12.00</span></span>
+    </div>
+    <span class="hint" id="instruction">Drag the line to choose a moment.</span>
+  </div>
+  <section id="spectrogram" aria-label="Spectrogram controls">
+    <div class="specTools">
+      <div id="sampleInfo" aria-label="Spectrum measurement">
+        <span id="sampleTime"></span><span id="binHz"></span><span id="binDb"></span>
+      </div>
+      <div class="specGroup" role="group" aria-label="Frequency scale">
+        <button data-axis="log" aria-pressed="true">Log</button>
+        <button data-axis="linear" aria-pressed="false">Linear</button>
+      </div>
+      <div class="specGroup" role="group" aria-label="Maximum frequency">
+        <button data-hz="1000" aria-pressed="false">1 kHz</button>
+        <button data-hz="4000" aria-pressed="false">4 kHz</button>
+        <button data-hz="8000" aria-pressed="true">8 kHz</button>
+        <button data-hz="20000" aria-pressed="false">20 kHz</button>
+      </div>
+    </div>
+    <div class="specKey">
+      <span id="specHelp">Select a point to inspect its nearest FFT bin.</span>
+      <span class="legend"><span id="lowerDb"></span><i aria-hidden="true"></i><span id="upperDb"></span></span>
+    </div>
+  </section>
+  <section id="descriptors" aria-label="Music information retrieval">
+    <div class="mirHead"><h3 id="metricName">Spectral flatness</h3>
+      <div class="actions">
+        <button id="ccExport" disabled title="Export all available controller curves for the clip">
+          <svg viewBox="0 0 18 18"><path d="M9 2v10M5 8l4 4 4-4M3 12v3h12v-3"/></svg>MIDI CC</button>
+        <button id="csv" disabled title="Export time, measurements and controller values">CSV</button>
+      </div>
+    </div>
+    <p id="meaning"></p>
+    <div class="readout"><span id="current"></span><span id="scale"></span></div>
+    <p class="hint" id="exportHint">Exports include the entire clip.</p>
+  </section>
+  <p id="message" role="status">Reading the recording…</p>
+</main>
+<footer><a href="/" target="_blank" rel="noopener">Yifeng Yvonne Yuan</a><a id="version" href="https://github.com/yvonneQAQ/spekana-audio-plugin/tree/b5b5c861c88e23c2f236c021a2b8b6fbd33a69df" target="_blank" rel="noopener">SPEKANA 2.0.0 · b5b5c86 ↗</a><span>Local audio only <i>·</i> Up to 60 seconds</span></footer>
+<script>const coreBytes='${engine_base64}';</script>
+<script>${mir_js}</script>
+<script>${analysis_js}</script>
+<script>const excerpt='${clip_base64}';</script>
+<script>${listen_js}</script>
+</body>
+</html>

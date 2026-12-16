@@ -183,6 +183,10 @@
       "media_note": "Accepted for online poster presentation at Audio Developer Conference (ADC Bristol 2026).",
       "links": [
         {
+          "label": "Try in browser",
+          "url": "/audio-tools/spekana/web/"
+        },
+        {
           "label": "Interactive poster",
           "url": "https://spekana.yvonneyuanmusic.com/"
         },
