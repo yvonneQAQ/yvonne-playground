@@ -1,4 +1,4 @@
-/* Smaller type for this work only. Keep the portfolio's spacing and colors. */
+/* Small type and short, centered captions for this work only. */
 :root{--work-title:.6875rem;--work-text:.625rem;--work-note:.5625rem}
 body,.page-title,#site-nav a,.js .menu-toggle,.contact-email,dialog button{font-size:var(--work-text)}
 .artist-name,.work-heading h1,.work-heading h2{font-size:var(--work-title)}
@@ -8,14 +8,40 @@ body,.page-title,#site-nav a,.js .menu-toggle,.contact-email,dialog button{font-
 .menu-toggle span{font-size:.75rem}
 .page-title{text-decoration:none}
 .work-heading h1{font-weight:400;line-height:1.6;margin:0;color:#e5e5e5}
-.portfolio-description{font-size:var(--work-text);max-width:54em}
-.portfolio-description p{margin:0}
-.portfolio-description p+p{margin-top:12px}
+.work-heading{display:block;text-align:center}
+.portfolio-kind,.portfolio-subtitle{max-width:25em;margin:4px auto 0;line-height:1.3;text-wrap:balance}
+.work-copy{display:block;text-align:center;margin:clamp(14px,1.5vw,24px) auto 0;padding:0 5vw}
+.portfolio-description{font-size:var(--work-text);max-width:34em;margin:auto;line-height:1.25;color:#ccc;text-wrap:pretty}
+.portfolio-description p{margin:0;text-wrap:balance}
+.portfolio-description p+p{margin-top:.75em}
+.portfolio-media-note{margin:0 5vw;text-align:center;line-height:1.4;text-wrap:balance}
+.portfolio-recording-links{justify-content:center;gap:6px 16px;margin:15px auto 0}
+.exhibition-work{padding-bottom:clamp(110px,19svh,240px)}
 .portrait{max-width:min(670px,65svh)}
 .landscape{max-width:min(1200px,124svh)}
+#bow .work-inner,#pillow .work-inner{max-width:min(72%,105svh)}
+#credits .work-inner{max-width:82%}
 .photo,.photo img,.stage{display:block;width:100%;height:auto}
 .photo{cursor:zoom-in}
-.moments{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:15px;color:var(--muted)}
+.moments{display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;margin-top:15px;color:var(--muted)}
+
+/* Four stills jump to their moments in the film. */
+.film-stills{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:24px auto 0}
+.film-stills a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;line-height:1.25;text-align:center}
+.film-stills img{display:block;width:100%;height:auto;object-fit:cover;margin-bottom:3px}
+.film-stills span{font-variant-numeric:tabular-nums;color:var(--ink)}
+.film-stills a:is(:hover,:focus-visible) img{filter:brightness(1.25)}
+@media(min-width:940px){
+ #performance .work-inner{display:grid;grid-template-columns:13% 30% minmax(0,1fr);grid-template-rows:auto auto}
+ #performance .work-heading{grid-area:1/2;align-self:center;margin:0 12px 48px}
+ #performance .work-film{grid-area:1/3;min-width:0}
+ #performance .work-copy{grid-area:2/3}
+ .film-stills{grid-area:1/1/3/2;grid-template-columns:1fr;align-self:start;width:100%;margin:0;gap:12px}
+ .film-stills a{display:grid;grid-template-columns:auto 1fr;text-align:right}
+ .film-stills img{grid-column:1/-1}
+ .film-stills [data-time="87"] img{aspect-ratio:5/4}
+ .film-stills [data-time="130"] img{aspect-ratio:5/2}
+}
 dialog{max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;cursor:zoom-out;background:#000}
 dialog::backdrop{background:#000}
 dialog img{display:block;object-fit:contain;width:100%;height:100%;padding:46px 3vw 3vh}
@@ -23,7 +49,15 @@ dialog button{position:absolute;right:3vw;top:4px;background:none;border:0;color
 html:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
  .moments{margin:14px 5vw 0}
- .portrait,.landscape{max-width:100%}
+ .work-copy{padding:0 7vw}
+ .portfolio-description{line-height:1.35}
+ .film-stills{margin:30px 5vw 0}
+ .portrait{max-width:78%}
+ .landscape,#bow .work-inner,#pillow .work-inner,#credits .work-inner{max-width:100%}
+}
+@media(max-width:420px){
+ .portfolio-jump{justify-content:space-between;column-gap:8px}
+ #performance .portfolio-recording-links{max-width:240px}
 }
 
 /* Keep labels in the page font while the photograph and leader lines scale together. */
