@@ -51,7 +51,7 @@ The deployment workflow uses GitHub's built-in token and requires no personal to
 - `dist/assets/`: locally stored photos, score images, score PDF, resume, audio recording, and compressed film reel. Third-party YouTube, Vimeo, and Bandcamp players remain on those services.
 - `.github/workflows/deploy-pages.yml`: automatic build, link checks, and GitHub Pages deployment.
 - `scripts/verify_site.py`: checks generated pages, local files, internal anchors, and production metadata before deployment.
-- `portfolio.json` and `portfolio.template.html`: the Selected Works portal. Project Zi uses the replacement `zi.mov` supplied on November 24, 2026, exported as `project-zi-2024-v2.mp4` (960 × 540, 2:04) with its original AAC audio and a new poster. The previous video and poster were replaced.
+- `portfolio.json` and `portfolio.template.html`: the Selected Works portal.
 - `.openai/hosting.json`: retained identity for the previous Sites host; GitHub Pages does not use it and it contains no deployment credentials.
 
 Run `python3 build.py` after changing the content or template. The output is a standalone static site in `dist/`; it needs no database, framework, package install, or server-side code. Edit templates and JSON rather than the generated HTML. Styles, JavaScript, and media remain tracked in `dist/`. The build also generates `robots.txt`, `sitemap.xml`, and production canonical URLs.
@@ -92,7 +92,7 @@ We are too tired links to the owner-approved 26-page full score in `we-are-too-t
 
 ## Current migration boundary
 
-The `/selected-works/` portal presents four works for composition and media review: Project Zi, the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Content and recording links are maintained in `portfolio.json`; `portfolio.template.html` supplies the layout. Project Zi uses the owner's supplied 2024 campaign video, served locally as a 720p H.264 MP4 with its original AAC audio stream copied without re-encoding. The supplied picture includes its existing reference label and timecode. The other recordings remain embedded from YouTube and Bandcamp, with separate links to each recording and the existing score excerpts where available.
+The `/selected-works/` portal presents the official Gu Shi trailer, Ephemeral Bloom, and I wrote you a letter. Edit `portfolio.json` for the content and recording links and `portfolio.template.html` for the layout. The recordings are embedded from YouTube and Bandcamp. The film reel at `/reel2026/` is independent of this selection.
 
 The homepage, About page, Events, Contact, Works catalogue, all authored published work/poetry pages found in the Wix sitemap, and responsive navigation are implemented. Audio Tools opens the engineering portfolio, with case studies for SPEKANA, the Affective Envelope Follower, and the Glitch Voice RAVE prototype, plus a link to the Field Poetry demo. The category links jump to the corresponding section of Works.
 
