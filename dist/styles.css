@@ -68,6 +68,7 @@ footer p { margin:0 0 24px; }
 .about-content .profile-identity { font-size:20px; line-height:1.65; }
 .profile-introduction p { margin:0 0 17px; }
 .profile-links { display:flex; flex-wrap:wrap; gap:14px 28px; margin:26px 0 0; }
+.profile-links + .profile-links { margin-top:18px; }
 .profile-links a { font-size:14px; text-decoration:none; border-bottom:1px solid #bca8ca; padding-bottom:5px; }
 .profile-links a:hover { color:var(--purple); border-bottom-color:var(--purple); }
 .profile-links .link-detail { font-size:11px; letter-spacing:1px; margin-left:6px; color:var(--purple); }
